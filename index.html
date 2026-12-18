@@ -400,7 +400,7 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
   .ny-fan .kz-l{left:-10%;bottom:12%;transform:scaleX(-1)}
   .rail .ny-msg{margin:20px 0 0;font:600 clamp(16px,1.45vw,22px)/1.75 "Shippori Mincho",serif;color:#1d1d1d;text-align:center;letter-spacing:.08em}
   .is-ny .rail-logo{filter:brightness(0)}
-  .ny-left{display:block;width:300px;max-width:none;height:auto;margin-top:8px}
+  .ny-left{display:block;width:330px;max-width:none;height:auto;margin-top:8px}
 }
 /* 金額のカンマは数字より少し小さく */
 .tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 -.06em 0 -.04em}
@@ -850,7 +850,7 @@ function fitRailSign(){
 
 /* 両サイド: 中身は幅1440pxのときの大きさで固定。サイドが狭くて入りきらないときだけ全体を縮める */
 function fitRails(){
-  const w = (innerWidth - 650) / 2, z = Math.min(1, w / 345);
+  const w = (innerWidth - 650) / 2, z = Math.min(1, w / 386);
   document.querySelectorAll(".rail").forEach(r => {
     if (innerWidth < 1240) { r.style.zoom = ""; r.style.width = ""; return; }
     r.style.zoom = z; r.style.width = (w / z) + "px";

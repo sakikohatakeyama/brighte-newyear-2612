@@ -527,6 +527,13 @@ footer .btn{width:min(100%,340px)}
 .tk-sku i{font-style:normal;color:#ffd77a}
 .tk-sku b{margin-left:2px;padding:2px 8px;border-radius:3px;background:linear-gradient(90deg,#c99a3a,#f6dc8e,#c99a3a);color:#7a0919;font-size:14px}
 .tk-lb.is-deal .off{display:inline-block;margin-right:.3em;color:#ffe08a;font-size:1.12em}
+/* PC: 特別セットの文字を気持ち大きく（見出し・英字の行は1行のまま） */
+@media (min-width:1240px){
+  .tk.set .gi h3{font-size:24px}
+  .tk.set .gi h3 small{font-size:13px}
+  .tk.set .gi .en{font-size:15.5px}
+  .tk.set .gi p:not(.en){font-size:17px;line-height:1.75}
+}
 </style>
 </head>
 <body class="is-cd">

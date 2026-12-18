@@ -321,9 +321,9 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.set .gi p:not(.en){margin-top:6px;padding-top:6px;font-size:clamp(12px,3.2vw,13.5px);line-height:1.7}
 @media (min-width:701px){ .tk.set .gi p:not(.en){font-size:15.5px;line-height:1.75} .tk.set .gi .en{font-size:14.5px} }
 @media (max-width:700px){
-  /* スマホ: 画像の枠の高さ＝文字の高さ（文字が画像の高さに収まる） */
+  /* スマホ: 画像の白い枠は4つとも同じ大きさ（リフトマスクに合わせた縦長） */
   .tk.set .gi{grid-template-columns:34% 1fr;align-items:stretch;gap:12px;padding:14px 8px}
-  .tk.set .gi .im{aspect-ratio:auto;align-self:stretch;padding:7%}
+  .tk.set .gi .im{aspect-ratio:104/142;align-self:center;padding:7%}
   .tk.set .gi>div:last-child{align-self:center}
   .tk.set .gi h3{font-size:16px}
   .tk.set .gi .en{font-size:11px;margin-top:2px}

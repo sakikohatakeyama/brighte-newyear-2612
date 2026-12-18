@@ -587,15 +587,24 @@ function setupNav(){
   ITEMS.forEach((it, i) => navIO.observe(document.getElementById("item" + (i + 1))));
 }
 
-/* 左サイド: セール名の2行の左右の端をそろえる（下の行の字間を広げて上の行の幅に合わせる） */
+/* 左サイド: セール名の2行の左右の端をそろえる（下の行の文字を大きくして上の行の幅に合わせる） */
 function fitRailSign(){
   const el = document.getElementById("railSign");
   if (!el || !el.offsetParent) return;
   const [a, b] = el.querySelectorAll("span");
   if (!a || !b) return;
-  b.style.letterSpacing = "0px"; b.style.marginRight = "0px";
-  const n = b.textContent.length, diff = a.getBoundingClientRect().width - b.getBoundingClientRect().width;
-  if (n > 1 && diff > 0){ const ls = diff / (n - 1); b.style.letterSpacing = ls + "px"; b.style.marginRight = -ls + "px"; }
+  const st = (k, v) => v === "" ? b.style.removeProperty(k) : b.style.setProperty(k, v, "important");
+  ["font-size","letter-spacing","margin-right","line-height"].forEach(k => st(k, ""));
+  const fs = parseFloat(getComputedStyle(b).fontSize), wa = a.getBoundingClientRect().width;
+  /* 字間は少しだけ、残りは文字を大きくして上の行の幅に合わせる */
+  let ls = fs * .06;
+  st("letter-spacing", ls + "px"); st("margin-right", -ls + "px");
+  for (let i = 0; i < 3; i++){
+    const wb = b.getBoundingClientRect().width, cur = parseFloat(getComputedStyle(b).fontSize);
+    if (!wb) break;
+    const r = wa / wb; ls *= r;
+    st("font-size", cur * r + "px"); st("letter-spacing", ls + "px"); st("margin-right", -ls + "px"); st("line-height", "1");
+  }
 }
 addEventListener("resize", fitRailSign);
 if (document.fonts) document.fonts.ready.then(fitRailSign);

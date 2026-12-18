@@ -760,7 +760,8 @@ function render(m){
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
       `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span></a></li>`).join("")
     + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>`;
-  document.getElementById("setItems").innerHTML = `<b>対象商品</b>` + ITEMS.map((it, i) => `<span>${it.name}</span>${i === 2 ? '<i class="br"></i>' : (i < ITEMS.length - 1 ? '<em class="sl">／</em>' : "")}`).join("");
+  const SI = ITEMS.filter(it => it.gift[m] === "set");
+  document.getElementById("setItems").innerHTML = `<b>対象商品</b>` + SI.map((it, i) => `<span>${it.name}</span>${i === 1 ? '<i class="br"></i>' : (i < SI.length - 1 ? '<em class="sl">／</em>' : "")}`).join("");
   document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");
   setupNav();
 

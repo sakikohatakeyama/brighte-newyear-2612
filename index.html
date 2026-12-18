@@ -229,6 +229,35 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
   .tk.item .tk-body{padding:0 0 0 30px;text-align:left}
   .tk.item .tk-stub{padding-top:30px}
 }
+/* カウントダウン・特典・特別セットも商品と同じ金の二重枠に */
+.tk.cdown,.tk.set,.tk.pk{border-radius:3px;border:1px solid rgba(232,178,46,.75);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.tk.cdown::before,.tk.set::before,.tk.pk::before{top:7px;left:7px;right:7px;bottom:7px;height:auto;background:none;border:1px solid rgba(232,178,46,.32);pointer-events:none}
+.tk.cdown::after,.tk.set::after,.tk.pk::after{content:"";position:absolute;inset:3px;pointer-events:none;
+  background:
+   linear-gradient(#e8b22e,#e8b22e) 0 0/22px 1.5px no-repeat,linear-gradient(#e8b22e,#e8b22e) 0 0/1.5px 22px no-repeat,
+   linear-gradient(#e8b22e,#e8b22e) 100% 0/22px 1.5px no-repeat,linear-gradient(#e8b22e,#e8b22e) 100% 0/1.5px 22px no-repeat,
+   linear-gradient(#e8b22e,#e8b22e) 0 100%/22px 1.5px no-repeat,linear-gradient(#e8b22e,#e8b22e) 0 100%/1.5px 22px no-repeat,
+   linear-gradient(#e8b22e,#e8b22e) 100% 100%/22px 1.5px no-repeat,linear-gradient(#e8b22e,#e8b22e) 100% 100%/1.5px 22px no-repeat}
+.tk.cdown,.tk.cdown *,.tk.set,.tk.set *,.tk.pk,.tk.pk *{font-family:"Playfair Display","Shippori Mincho",serif;font-variant-numeric:lining-nums tabular-nums}
+.tk.cdown{padding:34px 16px 30px}
+.tk.cdown .lb{font-weight:600;letter-spacing:.22em}
+.tk.cdown .lb b{font-family:"Playfair Display",serif;font-weight:600}
+.tk.cdown .u b{border-radius:2px;font-family:"Playfair Display",serif;font-weight:500;padding:.14em .14em .1em;background:rgba(0,0,0,.22);border-color:rgba(232,178,46,.55)}
+.tk.cdown .colon{font-family:"Playfair Display",serif}
+.tk.cdown .u small,.tk.cdown .msg{font-family:"Shippori Mincho",serif;letter-spacing:.14em}
+.tk.set .sh{padding-top:32px}
+.tk.set .sh .tk-cat{display:inline-flex;align-items:center;gap:12px;padding:0;border-radius:0;background:none;color:#ffe39a;font-family:"Shippori Mincho",serif;font-weight:600;font-size:15px;letter-spacing:.2em}
+.tk.set .sh .tk-cat::before,.tk.set .sh .tk-cat::after{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,#e8b22e)}
+.tk.set .sh .tk-cat::after{transform:scaleX(-1)}
+.tk.set .gi{margin:0 10px}
+.tk.set .gi .im{border-radius:0;outline:1px solid rgba(232,178,46,.6);outline-offset:4px}
+.tk.set .gi h3{font-weight:700}
+.tk.set .gi h3 small{border-radius:0}
+.tk.set .gi .en{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;letter-spacing:.1em}
+.tk.set .set-wait{font-family:"Shippori Mincho",serif;letter-spacing:.08em}
+.tk.pk .lb,.tk.pk .cpt,.tk.pk .st,.tk.pk .mx,.tk.pk .yen,.tk.pk .rt{font-family:"Shippori Mincho",serif}
+.tk.pk .num,.tk.pk .pc{font-family:"Playfair Display",serif!important;font-weight:600}
+.tk.pk .deal{border-radius:0;font-family:"Shippori Mincho",serif}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}

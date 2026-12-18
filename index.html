@@ -301,7 +301,7 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.cdown .pd-dt .wk{font-size:.55em;font-weight:700;margin:0 .3em 0 .1em}
 .tk.cdown .pd-dt .arw{display:inline-flex;align-self:center;margin:0 .35em;color:#b98a2e}
 .tk.cdown .pd-dt .arw svg{width:1.4em;height:.42em;display:block}
-@media (max-width:700px){ .tk.cdown .pd-dt .arw{margin:12px 0;transform:rotate(90deg)} .tk.cdown .pd-dt .arw svg{width:1.1em;height:.5em} .tk.cdown .pd-dt{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,6.6vw,32px)} }
+@media (max-width:700px){ .tk.cdown .pd-dt{flex-wrap:nowrap;gap:.3em;font-size:clamp(12px,4.2vw,22px);white-space:nowrap} .tk.cdown .pd-dt .arw{margin:0 .1em} .tk.cdown .pd-dt .arw svg{width:1.4em} }
 /* かっさ・ポインター: 縦書き「ポイント」＋20＋「%／還元」。文字の上下の端はJS(fitPoint)で20の数字にそろえる */
 .tk.item .tk-pr.is-pt{display:flex;align-items:flex-start!important;justify-content:center;gap:0;margin:26px 0 40px;line-height:1;overflow:visible}
 .tk.item .tk-pr.is-pt b{display:block;font:600 min(30vw,150px)/1 "Jost",sans-serif!important;padding:0!important;letter-spacing:-.02em;margin:0 .06em}
@@ -342,6 +342,9 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.item .tk-cat{font-size:clamp(16px,4.4vw,18px)!important}
 /* 見出しの英字（COUNTDOWN SALE / New Year Sale）はメインの英字書体Jostに */
 .cp-head small{font-family:"Jost","Noto Sans JP",sans-serif!important;font-weight:600!important}
+/* FVとカウントダウンの間を詰める */
+.fv-img{margin-bottom:0!important}
+.body{padding-top:14px!important}
 /* 金額のカンマは数字より少し小さく */
 .tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 -.06em 0 -.04em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */

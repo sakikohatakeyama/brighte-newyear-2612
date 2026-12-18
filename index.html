@@ -258,6 +258,16 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.pk .lb,.tk.pk .cpt,.tk.pk .st,.tk.pk .mx,.tk.pk .yen,.tk.pk .rt{font-family:"Shippori Mincho",serif}
 .tk.pk .num,.tk.pk .pc{font-family:"Playfair Display",serif!important;font-weight:600}
 .tk.pk .deal{border-radius:0;font-family:"Shippori Mincho",serif}
+/* 中央のタイマーもサイドと同じ形: シャンパンゴールドの地に紺の数字を1行で */
+.tk.cdown{background:linear-gradient(180deg,#fbf1dc,#f1dfb6);border-color:#b98a2e;padding:30px 14px 26px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+.tk.cdown::before{border-color:rgba(185,138,46,.45)}
+.tk.cdown .lb{color:#8a5a08}
+.tk.cdown .lb b{color:#8a5a08}
+.tk.cdown .time{display:flex;justify-content:center;align-items:baseline;gap:0;margin-top:12px;white-space:nowrap;color:#13204f;font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(14px,3.8vw,20px)}
+.tk.cdown .time b{font:500 clamp(46px,13.6vw,84px)/1 "Playfair Display",serif;font-variant-numeric:lining-nums tabular-nums;color:#13204f;letter-spacing:.01em}
+.tk.cdown .time span{margin:0 .35em 0 .1em}
+.tk.cdown .time span:last-child{margin-right:0}
+.tk.cdown .msg{color:#5a4524}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -584,8 +594,7 @@ function tick(){
   const u = (v, l) => `<span class="u"><b>${v}</b><small>${l}</small></span>`;
   document.getElementById("railCdLabel").textContent = m === "cd" ? (now < CD_START ? "セール開始まで" : "2027年まで あと") : "セール終了まで あと";
   document.getElementById("railCdTime").innerHTML = `<b>${d}</b><span>日</span><b>${pad2(h)}</b><span>時間</span><b>${pad2(mi)}</b><span>分</span><b>${pad2(s)}</b><span>秒</span>`;
-  document.getElementById("cdTime").innerHTML =
-    (d > 0 ? u(d,"日") : "") + u(pad2(h),"時間") + '<span class="colon">:</span>' + u(pad2(mi),"分") + '<span class="colon">:</span>' + u(pad2(s),"秒");
+  document.getElementById("cdTime").innerHTML = `<b>${d}</b><span>日</span><b>${pad2(h)}</b><span>時間</span><b>${pad2(mi)}</b><span>分</span><b>${pad2(s)}</b><span>秒</span>`;
   return true;
 }
 /* 確認用の preview は時計を進める */

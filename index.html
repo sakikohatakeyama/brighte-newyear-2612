@@ -52,8 +52,12 @@ a{color:inherit}
 .lineup img{height:100%;width:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
 .lineup img:nth-child(1){height:100%}.lineup img:nth-child(2){height:96%}.lineup img:nth-child(3){height:93%}.lineup img:nth-child(4){height:96%}.lineup img:nth-child(5){height:76%}.lineup img:nth-child(6){height:84%}
 /* ── FV: 年末=星空のネイビーに金のリボン、浮かぶ商品 / 年始=赤に金の唐草と七宝の花 ── */
-.is-cd .fv{background:radial-gradient(ellipse 90% 50% at 50% 62%,rgba(40,70,160,.55),transparent 70%),linear-gradient(180deg,#061038 0%,#0a1850 50%,#081446 100%)}
-.is-ny .fv{background:radial-gradient(ellipse 80% 55% at 50% 60%,#d01a2c,transparent 75%),linear-gradient(180deg,#a3101f 0%,#b8141f 50%,#8e0c1a 100%)}
+.is-cd .fv{background:radial-gradient(ellipse 70% 42% at 50% 66%,rgba(52,84,170,.45),transparent 72%),linear-gradient(180deg,#07123f 0%,#0b1a52 55%,#07113c 100%)}
+.is-ny .fv{background:radial-gradient(ellipse 70% 42% at 50% 64%,rgba(226,40,58,.55),transparent 72%),linear-gradient(180deg,#9c0e1e 0%,#ae1220 55%,#8a0b19 100%)}
+.fv::before{content:"";position:absolute;inset:12px;border:1px solid rgba(232,200,130,.55);pointer-events:none;z-index:0}
+.fv::after{content:"";position:absolute;inset:17px;border:1px solid rgba(232,200,130,.22);pointer-events:none;z-index:0}
+.is-ny .floor{display:block}
+.floor{display:none;position:absolute;left:8%;right:8%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,225,160,.32),transparent 70%);z-index:1}
 .fvbg{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
 .fvbg .st{animation:st 3s ease-in-out infinite}
 @keyframes st{0%,100%{opacity:.25}50%{opacity:1}}
@@ -61,22 +65,22 @@ a{color:inherit}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rb-back{z-index:1}.p{z-index:2}.rb-front{z-index:3}.flw{z-index:4}.swl{z-index:1}
 .p{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 50%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
-.is-cd .p{filter:drop-shadow(0 18px 22px rgba(0,0,20,.6)) drop-shadow(0 0 18px rgba(255,225,160,.25))}
-.is-cd .p-lift{--x:36%;--y:2%;--h:70%;--r:16deg}
-.is-cd .p-brush{--x:58%;--y:6%;--h:44%;--r:-8deg}
-.is-cd .p-dryer{--x:79%;--y:36%;--h:54%;--r:28deg}
-.is-cd .p-iron{--x:20%;--y:40%;--h:52%;--r:-26deg}
-.is-cd .p-pt1{--x:85%;--y:2%;--h:32%;--r:24deg}
-.is-cd .p-pt2{--x:52%;--y:58%;--h:34%;--r:-62deg}
+.is-cd .p{filter:drop-shadow(0 16px 20px rgba(0,0,20,.55))}
+.is-cd .p-lift{--x:36%;--y:4%;--h:66%;--r:8deg}
+.is-cd .p-brush{--x:58%;--y:8%;--h:44%;--r:-4deg}
+.is-cd .p-dryer{--x:79%;--y:34%;--h:52%;--r:14deg}
+.is-cd .p-iron{--x:20%;--y:38%;--h:50%;--r:-12deg}
+.is-cd .p-pt1{--x:84%;--y:4%;--h:30%;--r:10deg}
+.is-cd .p-pt2{--x:52%;--y:62%;--h:30%;--r:-74deg}
 .is-ny .p-iron{--x:14%;--y:20%;--h:72%}
 .is-ny .p-dryer{--x:30%;--y:18%;--h:72%}
 .is-ny .p-brush{--x:48%;--y:6%;--h:84%}
 .is-ny .p-lift{--x:66%;--y:12%;--h:78%}
-.is-ny .p-pt1{--x:81%;--y:36%;--h:50%;--r:8deg}
-.is-ny .p-pt2{--x:91%;--y:40%;--h:46%;--r:-6deg}
-.is-cd .swl,.is-cd .flw,.is-ny .rb,.is-cd .only-ny,.is-ny .only-cd{display:none}
+.is-ny .p-pt1{--x:81%;--y:36%;--h:50%}
+.is-ny .p-pt2{--x:91%;--y:40%;--h:46%}
+.swl,.flw,.is-ny .rb,.is-cd .only-ny,.is-ny .only-cd{display:none}
 .rb .glt{animation:glt 4s ease-in-out infinite alternate}
-@keyframes glt{from{opacity:.35}to{opacity:.85}}
+@keyframes glt{from{opacity:.2}to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.fvbg .st,.rb .glt{animation:none}}
 /* 金の粒（ゆっくり瞬く） */
 .tw{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -179,17 +183,16 @@ footer .btn{width:min(100%,340px)}
 .demo a{padding:4px 8px;border:1px solid #fff6;border-radius:4px;text-decoration:none}
 </style>
 </head>
-<body class="sgh is-cd">
-<div class="page sgh">
+<body class="is-cd">
+<div class="page">
   <p class="warn">※予告なくサービス内容を変更させていただく場合がございます。</p>
 
   <header class="fv">
-    <svg class="fvbg" id="fvbg" viewBox="0 0 750 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <div class="tw" id="tw" aria-hidden="true"></div>
     <p class="sub"><span class="mz"><i></i><i></i><i></i><i></i><i></i></span><span data-t="sub"></span><span class="mz"><i></i><i></i><i></i><i></i><i></i></span></p>
     <h1><span class="yr gold" data-t="yr" style="display:block"></span><span class="nm" data-t="nm" style="display:block"></span></h1>
     <p class="dt" data-t="dt"></p>
     <div class="scene" id="scene">
+      <span class="floor" aria-hidden="true"></span>
       <svg class="rb rb-back" id="rbBack" viewBox="0 0 750 640" aria-hidden="true"></svg>
       <svg class="swl" id="swl" viewBox="0 0 750 640" aria-hidden="true"></svg>
       <img class="p p-iron" src="images/iron.png" alt="3D SILK STRAIGHT IRON" width="289" height="700">
@@ -377,11 +380,6 @@ function tick(){
 /* 確認用の preview は時計を進める */
 if (PREVIEW){ const base = nowMs(), t0 = Date.now(); nowMs = () => base + (Date.now() - t0); }
 
-(function(){
-  const box = document.getElementById("tw");
-  const spots = [[8,10,14],[20,30,9],[86,12,16],[92,36,10],[6,44,8],[14,62,12],[90,64,14],[70,6,8],[30,8,7],[60,40,6],[40,70,8],[80,82,10]];
-  box.innerHTML = spots.map(([x,y,s],i) => `<i style="left:${x}%;top:${y}%;--s:${s}px;animation-delay:${(i*.41).toFixed(2)}s"></i>`).join("");
-})();
 /* ── FVの絵（どちらも描いておき、CSSで年末/年始を出し分け） ── */
 const SVGNS = "http://www.w3.org/2000/svg";
 function rng(seed){ let x = seed; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
@@ -408,7 +406,7 @@ function drawRibbon(){
   tmp.setAttribute("d", d);
   const box = document.getElementById("rbBack");
   box.appendChild(tmp);
-  const L = tmp.getTotalLength(), N = 420, W = 46, P = 320;
+  const L = tmp.getTotalLength(), N = 420, W = 32, P = 340;
   const pts = [];
   for (let i = 0; i <= N; i++){
     const l = L * i / N, a = tmp.getPointAtLength(Math.max(0, l - .5)), b = tmp.getPointAtLength(Math.min(L, l + .5));
@@ -430,7 +428,7 @@ function drawRibbon(){
   }
   const defs = `<defs><pattern id="glit" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".8" fill="#fff"/><circle cx="7" cy="7" r=".6" fill="#fff8d8"/><circle cx="6" cy="1.5" r=".45" fill="#fff"/></pattern>
     <filter id="rglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
-  box.innerHTML = defs + `<path d="${d}" fill="none" stroke="#ffd98a" stroke-width="40" opacity=".18" filter="url(#rglow)"/>` + back + `<path class="glt" d="${gb}" fill="url(#glit)"/>`;
+  box.innerHTML = defs + `<path d="${d}" fill="none" stroke="#ffd98a" stroke-width="30" opacity=".12" filter="url(#rglow)"/>` + back + `<path class="glt" d="${gb}" fill="url(#glit)"/>`;
   document.getElementById("rbFront").innerHTML = fr + `<path class="glt" d="${gf}" fill="url(#glit)"/>`;
 }
 /* 年始: 金の唐草（渦）と七宝の花 */
@@ -464,7 +462,7 @@ function drawSwirls(){
   document.getElementById("flw").innerHTML = defs.replace(/id="/g, 'id="f2') .replace(/url\(#/g, "url(#f2") +
     [flower(250, 86, 32, "blue"), flower(718, 300, 28, "pink"), flower(44, 610, 34, "blue"), flower(610, 600, 26, "pink"), flower(34, 262, 22, "pink"), flower(470, 36, 18, "blue")].join("").replace(/url\(#/g, "url(#f2");
 }
-drawStars(); drawRibbon(); drawSwirls();
+drawRibbon();
 
 if (tick()){ const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 </script>

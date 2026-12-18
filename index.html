@@ -396,6 +396,11 @@ footer .btn{width:min(100%,340px)}
   .rail-nav a:hover small,.rail-nav a.is-here small,.rail-nav a:hover em,.rail-nav a.is-here em{color:#1b120b}
   .rail-nav .rn-sale a{background:#fff;color:#c8182a;border-color:#fff;justify-content:center;font-weight:700;font-size:16px;letter-spacing:.08em}
 }
+.fpick{position:fixed;left:10px;bottom:20px;z-index:50;display:none;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.72);font:12px sans-serif;color:#fff}
+.fpick b{margin-right:4px;font-weight:700}
+.fpick button{min-width:28px;height:28px;border:1px solid rgba(255,255,255,.4);border-radius:4px;background:none;color:#fff;font:600 13px sans-serif;cursor:pointer}
+.fpick button.on{background:#e8b22e;border-color:#e8b22e;color:#13204f}
+@media (min-width:1240px){ .fpick{display:flex} }
 .demo{position:fixed;right:10px;bottom:66px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:8px;background:rgba(0,0,0,.7);font-size:12px}
 .demo a{padding:4px 8px;border:1px solid #fff6;border-radius:4px;text-decoration:none}
 </style>
@@ -481,6 +486,36 @@ footer .btn{width:min(100%,340px)}
 </aside>
 <nav class="tabbar" id="tabbar" aria-label="ページ内メニュー"></nav>
 <nav class="demo" id="demo"><a href="?">いま</a><a href="?preview=cd">年末</a><a href="?preview=ny">年始</a><a href="?preview=end">終了後</a></nav>
+<!-- 確認用: 左サイドのセール名の書体を切り替えて見比べる（納品時に削除） -->
+<div class="fpick" id="fpick"><b>書体</b></div>
+<script>
+(function(){
+  const F = {A:["Cinzel",600],B:["Cormorant Garamond",600],C:["Bodoni Moda",500],D:["Marcellus",400],E:["Italiana",400],F:["Tenor Sans",400],G:["Forum",400],H:["Montserrat",500],I:["Josefin Sans",500],"今":["Playfair Display",500]};
+  const box = document.getElementById("fpick");
+  const loaded = {};
+  function apply(k){
+    const [f, w] = F[k];
+    if (!loaded[f]){
+      const l = document.createElement("link"); l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=" + f.replace(/ /g, "+") + ":wght@" + w + "&display=swap";
+      l.onload = () => document.fonts.load(`${w} 40px "${f}"`).then(() => typeof fitRailSign === "function" && fitRailSign());
+      document.head.appendChild(l); loaded[f] = 1;
+    }
+    document.querySelectorAll("#railSign span").forEach(sp => { sp.style.setProperty("font-family", `"${f}",serif`, "important"); sp.style.setProperty("font-weight", w, "important"); });
+    box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    const q = new URLSearchParams(location.search); q.set("font", k); history.replaceState(null, "", "?" + q);
+    document.fonts.load(`${w} 40px "${f}"`).then(() => typeof fitRailSign === "function" && fitRailSign());
+    [300, 900, 2000].forEach(t => setTimeout(() => typeof fitRailSign === "function" && fitRailSign(), t));
+  }
+  box.insertAdjacentHTML("beforeend", Object.keys(F).map(k => `<button type="button" data-k="${k}" title="${F[k][0]}">${k}</button>`).join(""));
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (b) apply(b.dataset.k); });
+  const start = new URLSearchParams(location.search).get("font");
+  const go = () => apply(F[start] ? start : "今");
+  /* render() がセール名を書き換えた後にかける */
+  setTimeout(go, 50);
+  new MutationObserver(() => { const k = (box.querySelector("button.on") || {}).dataset; if (k) { const [f, w] = F[k.k]; document.querySelectorAll("#railSign span").forEach(sp => { if (!sp.style.fontFamily) { sp.style.setProperty("font-family", `"${f}",serif`, "important"); sp.style.setProperty("font-weight", w, "important"); } }); } }).observe(document.getElementById("railSign"), {childList: true});
+})();
+</script>
 
 <script>
 /* ▼ 編集箇所 ───────────────────────────

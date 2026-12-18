@@ -387,6 +387,9 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .caution{padding:44px 16px;text-align:center;background:var(--void);border-top:1px solid var(--line)}
 .caution h2{font-weight:500;font-size:17px;letter-spacing:.1em}
 .caution ul{list-style:none;margin-top:10px;font-size:14px;line-height:1.8;color:var(--mute)}
+.caution ul{display:inline-block;max-width:640px;text-align:left}
+.caution li{position:relative;padding-left:1.1em}
+.caution li::before{content:"・";position:absolute;left:0}
 footer{display:grid;justify-items:center;gap:16px;padding:40px 16px 48px;background:var(--void2);border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mute)}
 footer img{width:140px}
 footer .btn{width:min(100%,340px)}

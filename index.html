@@ -702,12 +702,12 @@ function fitPoint(){
     let fv = H / 4; vt.style.fontSize = fv + "px";
     fv *= H / (3 * fv + ink(ch[3], "ト").bottom - ink(ch[0], "ポ").top); vt.style.fontSize = fv + "px";
     vt.style.marginTop = (T - Y(vt) - ink(ch[0], "ポ").top) + "px";
-    vt.style.marginRight = H * .06 + "px";
+    vt.style.marginRight = H * .01 + "px";
     // 「%」は上端を、「還元」は下端を20にそろえる
     pc.style.fontSize = H * .56 + "px"; kn.style.fontSize = H * .5 + "px";
     rt.style.height = H + "px";
     rt.style.width = Math.max(pc.offsetWidth, kn.offsetWidth) + "px";
-    rt.style.marginLeft = H * .04 + "px";
+    rt.style.marginLeft = -H * .01 + "px";
     pc.style.top = (T - Y(rt) - ink(pc, "%").top) + "px";
     kn.style.top = (T + H - Y(rt) - ink(kn, "還元").bottom) + "px";
   });

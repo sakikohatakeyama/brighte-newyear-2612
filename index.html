@@ -302,11 +302,12 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.cdown .pd-dt .arw{display:inline-flex;align-self:center;margin:0 .35em;color:#b98a2e}
 .tk.cdown .pd-dt .arw svg{width:1.4em;height:.42em;display:block}
 @media (max-width:700px){ .tk.cdown .pd-dt .arw{margin:12px 0;transform:rotate(90deg)} .tk.cdown .pd-dt .arw svg{width:1.1em;height:.5em} .tk.cdown .pd-dt{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,6.6vw,32px)} } }
-/* かっさ・ポインター: 20%ポイント還元を大きく */
-.tk.item .tk-pr.is-pt{align-items:flex-end;gap:.06em;margin-top:6px}
-.tk.item .tk-pr.is-pt b{font-size:min(30vw,150px)!important;line-height:1;padding-bottom:.06em}
-.tk.item .tk-pr.is-pt .pc{font:600 min(13vw,64px)/1 "Jost",sans-serif!important;padding-bottom:.18em;margin-right:.12em}
-.tk.item .tk-pr.is-pt .rt{font-size:min(7vw,34px)!important;font-weight:900;line-height:1.15;color:#ffe39a;text-align:left;padding-bottom:.32em}
+/* かっさ・ポインター: 縦書き「ポイント」＋20＋「%／還元」 */
+.tk.item .tk-pr.is-pt{align-items:center;gap:.1em;margin-top:10px;line-height:1}
+.tk.item .tk-pr.is-pt b{font:600 min(30vw,150px)/.9 "Jost",sans-serif!important;padding:0;letter-spacing:-.02em}
+.tk.item .tk-pr.is-pt .vt{writing-mode:vertical-rl;font-size:min(7vw,32px)!important;font-weight:900;color:#fff;letter-spacing:.02em;line-height:1;padding:0}
+.tk.item .tk-pr.is-pt .rt{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;align-self:stretch;padding:.06em 0 .04em;font-size:min(12.6vw,60px)!important;font-weight:900;color:#fff;line-height:1}
+.tk.item .tk-pr.is-pt .rt i{font:600 1.12em/.9 "Jost",sans-serif;font-style:normal}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -567,9 +568,8 @@ function render(m){
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
     const pr = it.price ? `<p class="tk-pr"><b class="gold2">${it.price}</b><span>円相当</span></p>`
-             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><b class="gold2">20</b><span class="pc gold2">%</span><span class="rt">ポイント<br>還元</span></p>`;
+             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><span class="vt">ポイント</span><b class="gold2">20</b><span class="rt"><i>%</i>還元</span></p>`;
     return `<article class="tk item" id="item${i + 1}">
-      <p class="tk-no">No.${String(i + 1).padStart(2, "0")}</p>
       <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>
       <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p></div>
       <div class="tk-stub">${pr}${gift}

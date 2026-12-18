@@ -186,6 +186,15 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .gi p:not(.en){margin-top:8px;padding-top:8px;border-top:1px dashed rgba(232,178,46,.4);font-size:clamp(13px,3.5vw,15px);line-height:1.75;color:#e9e2d2}
 .set-wait{padding:30px 20px 34px;text-align:center;font-weight:500;font-size:16px;line-height:1.8;color:#fff}
 .set-note{margin-top:12px;font-size:12.5px;color:var(--mute);text-align:left}
+/* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
+.champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
+.champ .cp-head{color:#13204f}
+.champ .cp-head small{color:#8a5a08}
+.champ .cp-head::after{filter:brightness(.62) saturate(1.3)}
+.champ .tk{box-shadow:0 16px 30px rgba(90,60,10,.28)}
+.champ .tk-stub::after{display:none}
+.champ .set-note{color:#5a4524}
+@media (min-width:768px){.champ{margin:64px -40px 0!important;padding:56px 40px 48px}}
 /* CTA */
 .cta{margin-top:44px}
 .cta .btn{min-height:74px;font-size:clamp(19px,5.4vw,26px);font-weight:700;gap:14px}
@@ -216,22 +225,7 @@ footer .btn{width:min(100%,340px)}
 .rail{display:none}
 .dust{display:none}
 @media (min-width:1240px){
-  body{background:radial-gradient(ellipse 60% 70% at 50% 40%,#f6e3b8,#e5c98e 55%,#cfac68)}
-  /* シャンパンゴールドの地: サイドの文字は濃紺、枠と飾りは濃い金 */
-  .rail{color:#13204f!important}
-  .rail-logo{filter:brightness(0) saturate(100%) invert(11%) sepia(40%) saturate(2200%) hue-rotate(215deg) brightness(90%)}
-  .rail-sign span:first-child{color:#13204f!important}
-  .rail-sign span:last-child{background:linear-gradient(115deg,#8a5a08,#b9840f 30%,#d9a93a 50%,#a8760c 75%,#8a5a08)!important;-webkit-background-clip:text!important;background-clip:text!important}
-  .rail-sign::after{filter:brightness(.62) saturate(1.3)}
-  .rail-cd{background:rgba(255,255,255,.5)!important;border-color:#b98a2e!important}
-  .rail-cd small{color:#8a5a08!important}
-  .rail-cd b{color:#13204f!important}
-  .rail-nav a{background:rgba(255,255,255,.55)!important;border-color:#c9a058!important;color:#13204f!important}
-  .rail-nav span small{color:#6b5a3e!important}
-  .rail-nav em{color:#a8760c!important}
-  .rail-nav a:hover,.rail-nav a.is-here{background:#13204f!important;border-color:#13204f!important;color:#fff!important}
-  .rail-nav a:hover small,.rail-nav a.is-here small,.rail-nav a:hover em,.rail-nav a.is-here em{color:#ffe39a!important}
-  .rail-nav .rn-sale a{background:#c8182a!important;border-color:#c8182a!important;color:#fff!important}
+  body{background:radial-gradient(ellipse 60% 70% at 50% 45%,#e8283a,#d01a2c 60%,#b31222)}
   .page{position:relative;z-index:2;box-shadow:0 0 0 1px rgba(232,178,46,.45),0 0 60px rgba(0,0,0,.45)}
   .rail{position:fixed;z-index:3;top:0;bottom:0;width:calc((100vw - 750px) / 2);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px clamp(16px,2vw,44px);color:#fff}
   .rail-l{left:0}.rail-r{right:0}
@@ -307,7 +301,7 @@ footer .btn{width:min(100%,340px)}
     <div id="items"></div>
   </section>
 
-  <section class="sec" aria-labelledby="setHead">
+  <section class="sec champ" aria-labelledby="setHead">
     <h2 class="cp-head" id="setHead"><small>対象商品をご購入の方に</small>特別セット</h2>
     <div class="tk set" id="set"></div>
     <p class="set-note">※【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>

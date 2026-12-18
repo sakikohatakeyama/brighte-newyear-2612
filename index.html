@@ -33,8 +33,8 @@ a{color:inherit}
 .warn{padding:10px 16px;background:var(--deep);border-bottom:2px solid var(--gold);text-align:center;font-size:13px;opacity:.95}
 
 /* ── FV ── */
-.fv{position:relative;padding:34px 20px 28px;text-align:center;overflow:hidden;
-  background:radial-gradient(ellipse 80% 40% at 50% 0,rgba(255,220,150,.18),transparent 70%),radial-gradient(ellipse 90% 30% at 50% 78%,rgba(255,214,130,.22),transparent 72%)}
+.fv{position:relative;padding:34px 20px 20px;text-align:center;overflow:hidden;
+  --old-bg:radial-gradient(ellipse 80% 40% at 50% 0,rgba(255,220,150,.18),transparent 70%),radial-gradient(ellipse 90% 30% at 50% 78%,rgba(255,214,130,.22),transparent 72%)}
 .fv>*{position:relative;z-index:1}
 .fv .sub{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:700;font-size:clamp(15px,4.2vw,26px);letter-spacing:.1em;white-space:nowrap}
 .fv .sub{gap:clamp(8px,2.4vw,14px)}
@@ -51,6 +51,33 @@ a{color:inherit}
 .lineup{display:flex;justify-content:center;align-items:flex-end;gap:2.4%;height:clamp(190px,52vw,370px);margin:26px -6px 0}
 .lineup img{height:100%;width:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
 .lineup img:nth-child(1){height:100%}.lineup img:nth-child(2){height:96%}.lineup img:nth-child(3){height:93%}.lineup img:nth-child(4){height:96%}.lineup img:nth-child(5){height:76%}.lineup img:nth-child(6){height:84%}
+/* ── FV: 年末=星空のネイビーに金のリボン、浮かぶ商品 / 年始=赤に金の唐草と七宝の花 ── */
+.is-cd .fv{background:radial-gradient(ellipse 90% 50% at 50% 62%,rgba(40,70,160,.55),transparent 70%),linear-gradient(180deg,#061038 0%,#0a1850 50%,#081446 100%)}
+.is-ny .fv{background:radial-gradient(ellipse 80% 55% at 50% 60%,#d01a2c,transparent 75%),linear-gradient(180deg,#a3101f 0%,#b8141f 50%,#8e0c1a 100%)}
+.fvbg{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
+.fvbg .st{animation:st 3s ease-in-out infinite}
+@keyframes st{0%,100%{opacity:.25}50%{opacity:1}}
+.scene{position:relative;width:calc(100% + 40px);margin:8px -20px 0;aspect-ratio:750/640}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rb-back{z-index:1}.p{z-index:2}.rb-front{z-index:3}.flw{z-index:4}.swl{z-index:1}
+.p{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 50%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+.is-cd .p{filter:drop-shadow(0 18px 22px rgba(0,0,20,.6)) drop-shadow(0 0 18px rgba(255,225,160,.25))}
+.is-cd .p-lift{--x:36%;--y:2%;--h:70%;--r:16deg}
+.is-cd .p-brush{--x:58%;--y:6%;--h:44%;--r:-8deg}
+.is-cd .p-dryer{--x:79%;--y:36%;--h:54%;--r:28deg}
+.is-cd .p-iron{--x:20%;--y:40%;--h:52%;--r:-26deg}
+.is-cd .p-pt1{--x:85%;--y:2%;--h:32%;--r:24deg}
+.is-cd .p-pt2{--x:52%;--y:58%;--h:34%;--r:-62deg}
+.is-ny .p-iron{--x:14%;--y:20%;--h:72%}
+.is-ny .p-dryer{--x:30%;--y:18%;--h:72%}
+.is-ny .p-brush{--x:48%;--y:6%;--h:84%}
+.is-ny .p-lift{--x:66%;--y:12%;--h:78%}
+.is-ny .p-pt1{--x:81%;--y:36%;--h:50%;--r:8deg}
+.is-ny .p-pt2{--x:91%;--y:40%;--h:46%;--r:-6deg}
+.is-cd .swl,.is-cd .flw,.is-ny .rb,.is-cd .only-ny,.is-ny .only-cd{display:none}
+.rb .glt{animation:glt 4s ease-in-out infinite alternate}
+@keyframes glt{from{opacity:.35}to{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.fvbg .st,.rb .glt{animation:none}}
 /* 金の粒（ゆっくり瞬く） */
 .tw{position:absolute;inset:0;z-index:0;pointer-events:none}
 .tw i{position:absolute;width:var(--s);height:var(--s);background:#fff3cc;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:tw 3.6s ease-in-out infinite;opacity:.2}
@@ -157,17 +184,22 @@ footer .btn{width:min(100%,340px)}
   <p class="warn">※予告なくサービス内容を変更させていただく場合がございます。</p>
 
   <header class="fv">
+    <svg class="fvbg" id="fvbg" viewBox="0 0 750 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="tw" id="tw" aria-hidden="true"></div>
     <p class="sub"><span class="mz"><i></i><i></i><i></i><i></i><i></i></span><span data-t="sub"></span><span class="mz"><i></i><i></i><i></i><i></i><i></i></span></p>
     <h1><span class="yr gold" data-t="yr" style="display:block"></span><span class="nm" data-t="nm" style="display:block"></span></h1>
     <p class="dt" data-t="dt"></p>
-    <div class="lineup">
-      <img src="images/iron.png" alt="3D SILK STRAIGHT IRON" width="289" height="700">
-      <img src="images/dryer-white.png" alt="SHOWER DRYER" width="178" height="700">
-      <img src="images/brush-blue.png" alt="ELEKI BRUSH＋" width="182" height="700">
-      <img src="images/lift-pink.png" alt="ELEKI LIFT" width="218" height="700">
-      <img src="images/pointer-silver.png" alt="FACE HEART POINTER" width="184" height="700">
-      <img src="images/pointer-gold.png" alt="" width="184" height="700">
+    <div class="scene" id="scene">
+      <svg class="rb rb-back" id="rbBack" viewBox="0 0 750 640" aria-hidden="true"></svg>
+      <svg class="swl" id="swl" viewBox="0 0 750 640" aria-hidden="true"></svg>
+      <img class="p p-iron" src="images/iron.png" alt="3D SILK STRAIGHT IRON" width="289" height="700">
+      <img class="p p-dryer" src="images/dryer-white.png" alt="SHOWER DRYER" width="178" height="700">
+      <img class="p p-brush" src="images/brush-pink.png" alt="ELEKI BRUSH＋" width="182" height="700">
+      <img class="p p-lift" src="images/lift-black.png" alt="ELEKI LIFT" width="218" height="700">
+      <img class="p p-pt1" src="images/pointer-gold.png" alt="FACE HEART POINTER" width="184" height="700">
+      <img class="p p-pt2" src="images/pointer-silver.png" alt="" width="184" height="700">
+      <svg class="rb rb-front" id="rbFront" viewBox="0 0 750 640" aria-hidden="true"></svg>
+      <svg class="flw" id="flw" viewBox="0 0 750 640" aria-hidden="true"></svg>
     </div>
   </header>
 
@@ -273,6 +305,8 @@ function render(m){
   document.body.classList.toggle("is-cd", m === "cd");
   document.body.classList.toggle("is-ny", m === "ny");
   document.title = D.title;
+  document.querySelector(".p-brush").src = m === "cd" ? "images/brush-pink.png" : "images/brush-blue.png";
+  document.querySelector(".p-lift").src = m === "cd" ? "images/lift-black.png" : "images/lift-pink.png";
   document.querySelector('[data-t="sub"]').textContent = D.sub;
   document.querySelector('[data-t="yr"]').textContent = D.yr;
   document.querySelector('[data-t="nm"]').textContent = D.nm;
@@ -348,6 +382,90 @@ if (PREVIEW){ const base = nowMs(), t0 = Date.now(); nowMs = () => base + (Date.
   const spots = [[8,10,14],[20,30,9],[86,12,16],[92,36,10],[6,44,8],[14,62,12],[90,64,14],[70,6,8],[30,8,7],[60,40,6],[40,70,8],[80,82,10]];
   box.innerHTML = spots.map(([x,y,s],i) => `<i style="left:${x}%;top:${y}%;--s:${s}px;animation-delay:${(i*.41).toFixed(2)}s"></i>`).join("");
 })();
+/* ── FVの絵（どちらも描いておき、CSSで年末/年始を出し分け） ── */
+const SVGNS = "http://www.w3.org/2000/svg";
+function rng(seed){ let x = seed; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+function drawStars(){
+  const r = rng(11); let h = "";
+  for (let i = 0; i < 320; i++){
+    const x = r()*750, y = r()*1400, big = r() < .08, sz = big ? 1.6 + r()*1.4 : .5 + r()*1.1;
+    const c = r() < .3 ? "#cfe0ff" : "#ffffff";
+    h += `<circle class="${big || r() < .25 ? "st" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sz.toFixed(2)}" fill="${c}" opacity="${(.45 + r()*.55).toFixed(2)}" style="animation-delay:${(r()*3).toFixed(2)}s"/>`;
+    if (big) h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sz*4).toFixed(1)}" fill="url(#halo)"/>`;
+  }
+  /* 年始: 地紋の唐草（濃い赤） */
+  let sw = "";
+  const r2 = rng(5);
+  for (let i = 0; i < 14; i++) sw += `<path d="${curl(r2()*750, r2()*1400, 60 + r2()*70, 2.2, r2()*6.28, r2() < .5)}" fill="none" stroke="#7a0612" stroke-width="9" stroke-linecap="round" opacity=".28"/>`;
+  document.getElementById("fvbg").innerHTML =
+    `<defs><radialGradient id="halo"><stop offset="0" stop-color="#bcd4ff" stop-opacity=".55"/><stop offset="1" stop-color="#bcd4ff" stop-opacity="0"/></radialGradient></defs>
+     <g class="only-cd">${h}</g><g class="only-ny">${sw}</g>`;
+}
+/* 金のリボン: パスに沿ってねじれる帯を小さな四角形で描く */
+function drawRibbon(){
+  const d = "M -60 610 C 120 470, 560 660, 720 520 C 830 420, 320 440, 210 350 C 100 260, 560 270, 640 170 C 700 90, 420 60, 470 -50";
+  const tmp = document.createElementNS(SVGNS, "path");
+  tmp.setAttribute("d", d);
+  const box = document.getElementById("rbBack");
+  box.appendChild(tmp);
+  const L = tmp.getTotalLength(), N = 420, W = 46, P = 320;
+  const pts = [];
+  for (let i = 0; i <= N; i++){
+    const l = L * i / N, a = tmp.getPointAtLength(Math.max(0, l - .5)), b = tmp.getPointAtLength(Math.min(L, l + .5));
+    const pt = tmp.getPointAtLength(l), dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const tw = Math.cos(l / P * Math.PI * 2), w = W * (.12 + .88 * Math.abs(tw)) / 2;
+    pts.push({x: pt.x, y: pt.y, nx: -dy / len * w, ny: dx / len * w, f: Math.abs(tw), side: tw >= 0});
+  }
+  tmp.remove();
+  const front = i => (i > N * .40 && i < N * .54);
+  let back = "", fr = "", gb = "", gf = "";
+  for (let i = 0; i < N; i++){
+    const p = pts[i], q = pts[i + 1];
+    const poly = `M${(p.x+p.nx).toFixed(1)} ${(p.y+p.ny).toFixed(1)}L${(q.x+q.nx).toFixed(1)} ${(q.y+q.ny).toFixed(1)}L${(q.x-q.nx).toFixed(1)} ${(q.y-q.ny).toFixed(1)}L${(p.x-p.nx).toFixed(1)} ${(p.y-p.ny).toFixed(1)}Z`;
+    /* 面が正面を向くほど明るい金、縁に近いほど暗い金。裏面は少し沈める */
+    const k = p.f * (p.side ? 1 : .78);
+    const c = `hsl(${40 + k*4},${48 + k*20}%,${30 + k*48}%)`;
+    const seg = `<path d="${poly}" fill="${c}" stroke="${c}" stroke-width=".6"/>`;
+    if (front(i)) { fr += seg; gf += poly; } else { back += seg; gb += poly; }
+  }
+  const defs = `<defs><pattern id="glit" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".8" fill="#fff"/><circle cx="7" cy="7" r=".6" fill="#fff8d8"/><circle cx="6" cy="1.5" r=".45" fill="#fff"/></pattern>
+    <filter id="rglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+  box.innerHTML = defs + `<path d="${d}" fill="none" stroke="#ffd98a" stroke-width="40" opacity=".18" filter="url(#rglow)"/>` + back + `<path class="glt" d="${gb}" fill="url(#glit)"/>`;
+  document.getElementById("rbFront").innerHTML = fr + `<path class="glt" d="${gf}" fill="url(#glit)"/>`;
+}
+/* 年始: 金の唐草（渦）と七宝の花 */
+function curl(cx, cy, size, turns, rot, flip){
+  const pts = [], n = 90, T = turns * Math.PI * 2;
+  for (let i = 0; i <= n; i++){
+    const t = i / n * T, r = size * (1 - i / n) ** 1.1, a = (flip ? -t : t) + rot;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L");
+}
+function flower(x, y, r, kind){
+  const g = kind === "blue" ? ["#9cc6ff", "#2a62c8", "#163a8a"] : ["#ff9ccc", "#e0307a", "#9c1050"];
+  let p = "";
+  for (let k = 0; k < 4; k++){ const a = k * Math.PI / 2 + Math.PI / 4; p += `<circle cx="${(x + Math.cos(a)*r*.52).toFixed(1)}" cy="${(y + Math.sin(a)*r*.52).toFixed(1)}" r="${(r*.5).toFixed(1)}" fill="url(#fl-${kind})" stroke="url(#gd)" stroke-width="${(r*.09).toFixed(1)}"/>`; }
+  return `<g filter="url(#fsh)">${p}<circle cx="${x}" cy="${y}" r="${(r*.24).toFixed(1)}" fill="url(#gd)"/><circle cx="${x}" cy="${y}" r="${(r*.1).toFixed(1)}" fill="${g[2]}"/></g>`;
+}
+function drawSwirls(){
+  const gold = `<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#e6c278"/><stop offset=".6" stop-color="#a8762c"/><stop offset="1" stop-color="#f3d68f"/></linearGradient>`;
+  const fl = k => { const g = k === "blue" ? ["#bcdcff", "#2a62c8", "#163a8a"] : ["#ffc0dc", "#e0307a", "#9c1050"];
+    return `<radialGradient id="fl-${k}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="${g[0]}"/><stop offset=".6" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></radialGradient>`; };
+  const defs = `<defs>${gold}${fl("blue")}${fl("pink")}<filter id="fsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3a0006" flood-opacity=".5"/></filter></defs>`;
+  const C = [
+    [120, 150, 92, 2.1, 0, false], [655, 110, 100, 2.2, 2.4, true], [690, 470, 78, 1.9, 1, false],
+    [70, 500, 70, 1.8, 3.6, true], [380, 600, 60, 1.7, 5, false], [560, 300, 46, 1.6, .3, true], [200, 330, 44, 1.6, 4, false]
+  ];
+  const S = ["M 120 242 C 150 330, 60 420, 70 430", "M 655 210 C 640 300, 720 360, 690 392", "M 212 150 C 300 60, 480 40, 560 110",
+             "M 140 500 C 220 600, 300 560, 380 540", "M 612 470 C 560 560, 460 610, 440 600", "M 560 254 C 600 200, 640 220, 655 210"];
+  const line = d => `<path d="${d}" fill="none" stroke="#5a3008" stroke-width="12" stroke-linecap="round" opacity=".45"/><path d="${d}" fill="none" stroke="url(#gd)" stroke-width="7.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff6d6" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
+  document.getElementById("swl").innerHTML = defs + `<g filter="url(#fsh)">` + C.map(c => line(curl(...c))).join("") + S.map(line).join("") + `</g>`;
+  document.getElementById("flw").innerHTML = defs.replace(/id="/g, 'id="f2') .replace(/url\(#/g, "url(#f2") +
+    [flower(250, 86, 32, "blue"), flower(718, 300, 28, "pink"), flower(44, 610, 34, "blue"), flower(610, 600, 26, "pink"), flower(34, 262, 22, "pink"), flower(470, 36, 18, "blue")].join("").replace(/url\(#/g, "url(#f2");
+}
+drawStars(); drawRibbon(); drawSwirls();
+
 if (tick()){ const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 </script>
 </body>

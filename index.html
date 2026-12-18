@@ -301,11 +301,12 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.cdown .pd-dt .wk{font-size:.55em;font-weight:700;margin:0 .3em 0 .1em}
 .tk.cdown .pd-dt .arw{display:inline-flex;align-self:center;margin:0 .35em;color:#b98a2e}
 .tk.cdown .pd-dt .arw svg{width:1.4em;height:.42em;display:block}
-@media (max-width:700px){ .tk.cdown .pd-dt .arw{margin:12px 0;transform:rotate(90deg)} .tk.cdown .pd-dt .arw svg{width:1.1em;height:.5em} .tk.cdown .pd-dt{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,6.6vw,32px)} } }
+@media (max-width:700px){ .tk.cdown .pd-dt .arw{margin:12px 0;transform:rotate(90deg)} .tk.cdown .pd-dt .arw svg{width:1.1em;height:.5em} .tk.cdown .pd-dt{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,6.6vw,32px)} }
 /* かっさ・ポインター: 縦書き「ポイント」＋20＋「%／還元」。文字の上下の端はJS(fitPoint)で20の数字にそろえる */
-.tk.item .tk-pr.is-pt{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:26px 0 40px;line-height:1;overflow:visible}
+.tk.item .tk-pr.is-pt{display:flex;align-items:flex-start!important;justify-content:center;gap:0;margin:26px 0 40px;line-height:1;overflow:visible}
 .tk.item .tk-pr.is-pt b{display:block;font:600 min(30vw,150px)/1 "Jost",sans-serif!important;padding:0!important;letter-spacing:-.02em;margin:0 .06em}
-.tk.item .tk-pr.is-pt .vt{display:block;writing-mode:vertical-rl;font-weight:900;color:#fff;letter-spacing:0;line-height:1;padding:0}
+.tk.item .tk-pr.is-pt .vt{display:block;font-weight:900;color:#fff;letter-spacing:0;line-height:1;padding:0;text-align:center}
+.tk.item .tk-pr.is-pt .vt span{display:block;line-height:1!important;height:1em;font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;padding:0!important;margin:0!important;color:inherit!important}
 .tk.item .tk-pr.is-pt .rt{display:block;position:relative;padding:0}
 .tk.item .tk-pr.is-pt .rt i,.tk.item .tk-pr.is-pt .rt em{position:absolute;left:0;top:0;display:block;line-height:1;white-space:nowrap;color:#fff;font-style:normal}
 .tk.item .tk-pr.is-pt .rt i{font-family:"Jost",sans-serif;font-weight:600}
@@ -323,6 +324,13 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 /* カウントダウン: 言葉の途中で改行しない */
 .tk.cdown .nw{display:inline-block;white-space:nowrap}
 @media (max-width:420px){ .tk.cdown .lb{letter-spacing:.14em} .tk.cdown .msg{letter-spacing:.06em} }
+/* 「特別セット付き」を大きく */
+.tk.item .tk-gf em{font-size:clamp(17px,4.6vw,20px)!important;letter-spacing:.18em;margin-bottom:6px}
+.tk.item .tk-gf em::before,.tk.item .tk-gf em::after{width:30px}
+/* 「円相当」は白 */
+.tk.item .tk-pr:not(.is-pt)>span{color:#fff!important}
+/* 金額のカンマは数字より少し小さく */
+.tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 .02em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -579,8 +587,8 @@ function render(m){
     const gift = g === "set" ? `<p class="tk-gf"><em>特別セット付き</em>${GIFT_SET.jp}</p>`
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
-    const pr = it.price ? `<p class="tk-pr"><b class="gold2">${it.price}</b><span>円相当</span></p>`
-             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><span class="vt">ポイント</span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
+    const pr = it.price ? `<p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
+             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
     return `<article class="tk item" id="item${i + 1}">
       <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>
       <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p></div>
@@ -629,25 +637,25 @@ function fitPoint(){
     return {top: base - m.actualBoundingBoxAscent, bottom: base + m.actualBoundingBoxDescent};
   };
   document.querySelectorAll(".tk-pr.is-pt").forEach(p => {
-    const b = p.querySelector("b"), vt = p.querySelector(".vt"), rt = p.querySelector(".rt"), pc = rt.querySelector("i"), kn = rt.querySelector("em");
-    b.style.marginTop = "0px";
+    const b = p.querySelector("b"), vt = p.querySelector(".vt"), rt = p.querySelector(".rt"), pc = rt.querySelector("i"), kn = rt.querySelector("em"), ch = vt.querySelectorAll("span");
+    const Y = el => el.getBoundingClientRect().top;
+    b.style.marginTop = vt.style.marginTop = "0px";
     const n = ink(b, "20"), H = n.bottom - n.top;      // 20の数字の高さ
     b.style.marginTop = -n.top + "px";
     p.style.height = H + "px";
-    // 縦書き「ポイント」: 4文字の高さを20の高さに合わせる
-    let fv = H / 4.1; vt.style.fontSize = fv + "px";
-    const v1 = ink(vt, "ポ"), vInkTop = v1.top, vBox = vt.getBoundingClientRect().height;
-    const vInkBottom = vBox - (fv - ink(vt, "ト").bottom);
-    const r = H / (vInkBottom - vInkTop); fv *= r; vt.style.fontSize = fv + "px";
-    vt.style.marginTop = -ink(vt, "ポ").top + "px";
-    vt.style.marginRight = H * .05 + "px";
+    const T = Y(b) + n.top;                             // 20の上端（画面上の位置）
+    // 縦に並べた「ポイント」: 「ポ」の上端〜「ト」の下端を20の高さに合わせる
+    let fv = H / 4; vt.style.fontSize = fv + "px";
+    fv *= H / (3 * fv + ink(ch[3], "ト").bottom - ink(ch[0], "ポ").top); vt.style.fontSize = fv + "px";
+    vt.style.marginTop = (T - Y(vt) - ink(ch[0], "ポ").top) + "px";
+    vt.style.marginRight = H * .06 + "px";
     // 「%」は上端を、「還元」は下端を20にそろえる
     pc.style.fontSize = H * .56 + "px"; kn.style.fontSize = H * .5 + "px";
-    pc.style.top = -ink(pc, "%").top + "px";
-    kn.style.top = (H - ink(kn, "還元").bottom) + "px";
-    rt.style.width = Math.max(pc.offsetWidth, kn.offsetWidth) + "px";
     rt.style.height = H + "px";
+    rt.style.width = Math.max(pc.offsetWidth, kn.offsetWidth) + "px";
     rt.style.marginLeft = H * .04 + "px";
+    pc.style.top = (T - Y(rt) - ink(pc, "%").top) + "px";
+    kn.style.top = (T + H - Y(rt) - ink(kn, "還元").bottom) + "px";
   });
 }
 addEventListener("resize", fitPoint);

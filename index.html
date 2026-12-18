@@ -370,6 +370,7 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .sp-head img{height:22px;width:auto}
 @media (max-width:1239px){ body{padding-top:50px} html{scroll-padding-top:56px} }
 @media (min-width:1240px){ .sp-head{display:none} }
+.tk-lb.is-deal{font-family:"Noto Sans JP",sans-serif!important;font-weight:700!important;font-size:clamp(15px,4.2vw,18px)!important;letter-spacing:.12em!important}
 /* 金額のカンマは数字より少し小さく */
 .tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 -.06em 0 -.04em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
@@ -636,7 +637,7 @@ function render(m){
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
     const pr = it.price ? `<p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
-             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
+             : `<p class="tk-lb is-deal">楽天スーパーDEAL</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
     return `<article class="tk item" id="item${i + 1}">
       <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>
       <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p></div>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Cinzel:wght@600&family=Playfair+Display:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap">
 <style>
-/* 12/30〜12/31 = COUNTDOWN SALE（紺×金） / 1/1〜1/3 = New Year Sale（赤×金）
+/* 12/30〜12/31 = COUNTDOWN SALE（紺×金） / 1/1〜1/5 = New Year Sale（赤×金）
    同じURLで、日本時間 1/1 0:00 に自動で切り替わる（手動作業なし） */
 :root{
   --gold:#e6c278;--gold-hi:#fff0c4;--gold-dk:#b9893d;
@@ -521,6 +521,12 @@ footer .btn{width:min(100%,340px)}
 .is-ny .fc .fc-lo,.is-ny .fc .fc-fb{background:linear-gradient(180deg,#9c0617,#c01024)}
 .is-ny .tk.cdown .pd-lb{background:#c00a1e}
 .is-ny .tk.cdown .pd-dt{color:#a3081a}
+/* 年始: 本体＋付属品のセット品であることを見せる */
+.tk-sku{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:8px 14px;border:1px solid rgba(255,215,120,.75);border-radius:4px;background:rgba(0,0,0,.14);font:700 16px/1.3 "Noto Sans JP",sans-serif;color:#fff;letter-spacing:.06em}
+.tk-sku span{white-space:nowrap}
+.tk-sku i{font-style:normal;color:#ffd77a}
+.tk-sku b{margin-left:2px;padding:2px 8px;border-radius:3px;background:linear-gradient(90deg,#c99a3a,#f6dc8e,#c99a3a);color:#7a0919;font-size:14px}
+.tk-lb.is-deal .off{display:inline-block;margin-right:.3em;color:#ffe08a;font-size:1.12em}
 </style>
 </head>
 <body class="is-cd">
@@ -531,7 +537,7 @@ footer .btn{width:min(100%,340px)}
   <!-- 年末FV: 支給画像（CF/FV年末.jpg）。注意書き・特典・注釈は画像内にあるため、年末はHTML側の同じ部分を隠す -->
   <h1 class="fv-img only-cd"><img src="images/fv-cd.jpg?v=5" alt="2026 今年もありがとうございました COUNTDOWN SALE 対象商品MAX38,054円OFFクーポン 楽天スーパーDEALポイント20%還元 対象商品に特別セット！" width="1499" height="2343"></h1>
   <!-- 年始FV: 支給画像（CF/fv_260101.jpg）。注意書き・特典・注釈は画像内にあるため、年始もHTML側の同じ部分を隠す -->
-  <h1 class="fv-img only-ny"><img src="images/fv-ny.jpg?v=1" alt="2027 NEW YEAR SALE!! 1/1(金)0:00〜1/3(日)23:59 対象商品MAX38,054円OFFクーポン 楽天スーパーDEALポイント20%還元 対象商品に特別セット" width="1500" height="2551"></h1>
+  <h1 class="fv-img only-ny"><img src="images/fv-ny.jpg?v=1" alt="2027 NEW YEAR SALE!! 1/1(金)0:00〜1/5(火)23:59 対象商品MAX42,017円OFFクーポン 対象商品に特別セット" width="1500" height="2551"></h1>
   <header class="fv">
     <p class="sub"><span class="mz"><i></i><i></i><i></i><i></i><i></i></span><span data-t="sub"></span><span class="mz"><i></i><i></i><i></i><i></i><i></i></span></p>
     <h1><span class="yr gold" data-t="yr" style="display:block"></span><span class="nm" data-t="nm" style="display:block"></span></h1>
@@ -616,14 +622,14 @@ footer .btn{width:min(100%,340px)}
    日時はすべて日本時間。NY_START を過ぎると年始版に自動で切り替わる */
 const CD_START = Date.parse("2026-12-30T00:00:00+09:00");
 const NY_START = Date.parse("2027-01-01T00:00:00+09:00");
-const NY_END   = Date.parse("2027-01-04T00:00:00+09:00"); // 1/3 23:59 まで
+const NY_END   = Date.parse("2027-01-06T00:00:00+09:00"); // 1/5 23:59 まで
 const MODES = {
   cd: {sub:"今年もありがとうございました。", yr:"2026", nm:"COUNTDOWN SALE",
        dt:['12/30','水','0:00','12/31','木','23:59'], title:"Brighte 2026 COUNTDOWN SALE"},
   ny: {sub:"謹賀新年", yr:"2027", nm:"New Year Sale",
-       dt:['1/1','金','0:00','1/3','日','23:59'], title:"Brighte 2027 New Year Sale"}
+       dt:['1/1','金','0:00','1/5','火','23:59'], title:"Brighte 2027 New Year Sale"}
 };
-/* 特別セット: 年始(ny)は同梱物調整中 → 決まったら cd と同じ形で入れる。null の間は「近日公開」表示 */
+/* 特別セット。年始は依頼書（1/1〜1/5追記分）: リフトマスク3枚＋ヘアターバン1個（アイロンのみ入浴剤3個も） */
 const GIFT_SET = {jp:"入浴剤3個＋ヘアバンド＋Vリフトマスク2枚＋リフトマスク2枚"};
 const SETS = {
   cd: [
@@ -636,21 +642,29 @@ const SETS = {
     {jp:"リフトマスク", tag:"18ml×2枚", en:"LIFT MASK", sub:"医薬部外品 薬用 シートマスクN", img:["set-liftmask","set-liftmask"],
      txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"}
   ],
-  ny: null
+  ny: [
+    {jp:"リフトマスク", tag:"18ml×3枚", en:"LIFT MASK", sub:"医薬部外品 薬用 シートマスクN", img:["set-liftmask","set-liftmask","set-liftmask"],
+     txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"},
+    {jp:"ヘアターバン", tag:"1個", en:"HAIR TURBAN", img:null,
+     txt:"洗顔やお風呂上がりに髪をすっきりとまとめ、マイクロファイバーが水分を吸収します。髪に負担をかけず、日常使いにぴったりのターバンです。"},
+    {jp:"重炭酸入浴剤", tag:"3個", en:"RELAX BATH", sub:"※3D SILK STRAIGHT IRONのみ", img:["set-bath","set-bath","set-bath"],
+     txt:"重炭酸がお湯に溶け込み、肌あたりをやわらかに。うるおいを守りながら、心地よいリフレッシュタイムを届けます。"}
+  ]
 };
-/* 対象商品。price = 依頼書の「◯◯円相当」、gift = 特別セットの内容（ny は調整中）
+/* 対象商品。price = 依頼書の「◯◯円相当」、gift = 特別セットの有無
+   ny = 年始だけの見せ方: set = 本体と一緒に売るセット品（本体＋◯◯セット）、off = そのセットのクーポンOFF額、bath = 特典に入浴剤3個も付く
    coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
 const ITEMS = [
   {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800",
-   gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ローション1個", off:"53,760"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
   {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800",
-   gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ローション1個", off:"42,017"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
   {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600",
-   gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム1箱", off:"41,580"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
   {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840",
-   gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
+   gift:{cd:"set", ny:"set"}, ny:{bath:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
   {cat:"かっさ・ポインター", name:"FACE HEART POINTER", kana:"フェイスハートポインター", img:["pointer-silver.png","pointer-gold.png"], long:true, tab:"FACE HEART<br>POINTER", price:null,
-   gift:{cd:"point", ny:null}, coupon:"#", url:"#"}
+   gift:{cd:"point", ny:"point"}, coupon:"#", url:"#"}
 ];
 /* ▲ 編集箇所 ─────────────────────────── */
 
@@ -686,14 +700,16 @@ function render(m){
   document.querySelector('[data-t="itemSmall"]').textContent = m === "cd" ? "COUNTDOWN SALE" : "New Year Sale";
   document.getElementById("items").innerHTML = ITEMS.map((it, i) => {
     const g = it.gift[m];
-    const gift = g === "set" ? `<p class="tk-gf"><em>特別セット付き</em>${GIFT_SET.jp}</p>`
+    const N = m === "ny" ? (it.ny || {}) : {};
+    const gj = m === "ny" ? (N.bath ? "入浴剤3個＋" : "") + "リフトマスク3枚＋ヘアターバン1個" : GIFT_SET.jp;
+    const gift = g === "set" ? `<p class="tk-gf"><em>特別セット付き</em>${gj}</p>`
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
-    const pr = it.price ? `<p class="tk-lb is-deal">クーポン利用で</p><p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
-             : `<p class="tk-lb is-deal">楽天スーパーDEAL</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
+    const pr = it.price ? `<p class="tk-lb is-deal">${N.off ? `<span class="off">${N.off}円OFF</span>クーポン利用で` : "クーポン利用で"}</p><p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
+             : `${m === "cd" ? '<p class="tk-lb is-deal">楽天スーパーDEAL</p>' : ""}<p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
     return `<article class="tk item" id="item${i + 1}">
       <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>
-      <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p></div>
+      <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p>${N.set ? `<p class="tk-sku"><span>本体</span><i>＋</i><span>${N.set}</span><b>セット</b></p>` : ""}</div>
       <div class="tk-stub">${pr}${gift}
         <div class="btns">
           <a class="btn btn-gold${wait(it.coupon)}" href="${it.coupon}">クーポンを獲得する</a>
@@ -712,7 +728,7 @@ function render(m){
   setupNav();
 
   const set = SETS[m];
-  document.getElementById("set").innerHTML = `<p class="sh"><span class="tk-cat">${m === "cd" ? "12/30(水)〜12/31(木)" : "1/1(金)〜1/3(日)"}</span></p>` +
+  document.getElementById("set").innerHTML = `<p class="sh"><span class="tk-cat">${m === "cd" ? "12/30(水)〜12/31(木)" : "1/1(金)〜1/5(火)"}</span></p>` +
     (set ? set.map(g => `<div class="gi">
       <div class="im">${g.img ? g.img.map((f, k, a) => { const w = 100 / (.7 * a.length + .3); return `<img src="images/${f}.png" alt="" loading="lazy" style="width:${w}%;${k ? `margin-left:${-.3 * w}%` : ""}">`; }).join("") : `<div class="hold">${g.jp}<br>画像差替</div>`}</div>
       <div><h3>${g.jp}${g.tag ? `<small>${g.tag}</small>` : ""}</h3>
@@ -733,6 +749,7 @@ function setupNav(){
 /* かっさ・ポインター: 「ポイント」「%」「還元」の上下の端を、20の数字の上下の端にぴったりそろえる */
 document.addEventListener("click", e => { const b = e.target.closest(".btn.is-wait"); if (b) e.preventDefault(); });
 function fitPoint(){
+  const Z = parseFloat(getComputedStyle(document.querySelector(".page")).zoom) || 1;
   const cv = fitPoint.c || (fitPoint.c = document.createElement("canvas").getContext("2d"));
   const ink = (el, txt) => {               // 要素のボックス上端から見た、文字の上端と下端（px）
     const cs = getComputedStyle(el), F = parseFloat(cs.fontSize);
@@ -745,9 +762,9 @@ function fitPoint(){
     const b = p.querySelector("b"), u = p.querySelector(":scope > span");
     if (!b || !u) return;
     u.style.position = "relative"; u.style.top = "0px";
-    const nb = b.getBoundingClientRect().top + ink(b, "0").bottom;
-    const ub = u.getBoundingClientRect().top + ink(u, u.textContent).bottom;
-    u.style.top = (nb - ub) + "px";
+    const nb = b.getBoundingClientRect().top + ink(b, "0").bottom * Z;
+    const ub = u.getBoundingClientRect().top + ink(u, u.textContent).bottom * Z;
+    u.style.top = (nb - ub) / Z + "px";
   });
   document.querySelectorAll(".tk-pr.is-pt").forEach(p => {
     const b = p.querySelector("b"), vt = p.querySelector(".vt"), rt = p.querySelector(".rt"), pc = rt.querySelector("i"), kn = rt.querySelector("em"), ch = vt.querySelectorAll("span");
@@ -756,19 +773,19 @@ function fitPoint(){
     const n = ink(b, "20"), H = n.bottom - n.top;      // 20の数字の高さ
     b.style.marginTop = -n.top + "px";
     p.style.height = H + "px";
-    const T = Y(b) + n.top;                             // 20の上端（画面上の位置）
+    const T = Y(b) + n.top * Z;                             // 20の上端（画面上の位置）
     // 縦に並べた「ポイント」: 「ポ」の上端〜「ト」の下端を20の高さに合わせる
     let fv = H / 4; vt.style.fontSize = fv + "px";
     fv *= H / (3 * fv + ink(ch[3], "ト").bottom - ink(ch[0], "ポ").top); vt.style.fontSize = fv + "px";
-    vt.style.marginTop = (T - Y(vt) - ink(ch[0], "ポ").top) + "px";
+    vt.style.marginTop = (T - Y(vt) - ink(ch[0], "ポ").top * Z) / Z + "px";
     vt.style.marginRight = H * .01 + "px";
     // 「%」は上端を、「還元」は下端を20にそろえる
     pc.style.fontSize = H * .56 + "px"; kn.style.fontSize = H * .5 + "px";
     rt.style.height = H + "px";
     rt.style.width = Math.max(pc.offsetWidth, kn.offsetWidth) + "px";
     rt.style.marginLeft = -H * .01 + "px";
-    pc.style.top = (T - Y(rt) - ink(pc, "%").top) + "px";
-    kn.style.top = (T + H - Y(rt) - ink(kn, "還元").bottom) + "px";
+    pc.style.top = (T - Y(rt) - ink(pc, "%").top * Z) / Z + "px";
+    kn.style.top = (T + H * Z - Y(rt) - ink(kn, "還元").bottom * Z) / Z + "px";
   });
 }
 addEventListener("resize", fitPoint);
@@ -804,6 +821,7 @@ function fitRails(){
 fitRails();
 addEventListener("resize", fitRails);
 addEventListener("resize", fitRailSign);
+addEventListener("resize", () => requestAnimationFrame(fitPoint));
 if (document.fonts) document.fonts.ready.then(fitRailSign);
 /* メインのカウントダウン: めくれる（フリップ）時計 */
 const FLIP_UNITS = [["d","日"],["h","時間"],["m","分"],["s","秒"]];
@@ -852,7 +870,7 @@ function tick(){
   } else {
     target = NY_END;
     label.textContent = "セール終了まで あと";
-    msg.textContent = "1/3(日) 23:59 まで";
+    msg.textContent = "1/5(火) 23:59 まで";
   }
   const left = Math.max(0, Math.floor((target - now) / 1000));
   const d = Math.floor(left/86400), h = Math.floor(left%86400/3600), mi = Math.floor(left%3600/60), s = left%60;

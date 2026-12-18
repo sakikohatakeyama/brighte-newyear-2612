@@ -58,6 +58,7 @@ a{color:inherit}
 .fv::after{content:"";position:absolute;inset:17px;border:1px solid rgba(232,200,130,.22);pointer-events:none;z-index:0}
 .is-ny .floor{display:block}
 .floor{display:none;position:absolute;left:8%;right:8%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,225,160,.32),transparent 70%);z-index:1}
+.fv-img{margin:0 0 24px;line-height:0}.fv-img img{display:block;width:100%;height:auto}
 .fvbg{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
 .fvbg .st{animation:st 3s ease-in-out infinite}
 @keyframes st{0%,100%{opacity:.25}50%{opacity:1}}
@@ -78,7 +79,7 @@ a{color:inherit}
 .is-ny .p-lift{--x:66%;--y:12%;--h:78%}
 .is-ny .p-pt1{--x:81%;--y:36%;--h:50%}
 .is-ny .p-pt2{--x:91%;--y:40%;--h:46%}
-.swl,.flw,.is-ny .rb,.is-cd .only-ny,.is-ny .only-cd{display:none}
+.is-cd .fv,.is-cd .warn,.is-cd .perks,.is-cd .fnote,.swl,.flw,.is-ny .rb,.is-cd .only-ny,.is-ny .only-cd{display:none}
 .rb .glt{animation:glt 4s ease-in-out infinite alternate}
 @keyframes glt{from{opacity:.2}to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.fvbg .st,.rb .glt{animation:none}}
@@ -187,6 +188,8 @@ footer .btn{width:min(100%,340px)}
 <div class="page">
   <p class="warn">※予告なくサービス内容を変更させていただく場合がございます。</p>
 
+  <!-- 年末FV: 支給画像（CF/FV年末.jpg）。注意書き・特典・注釈は画像内にあるため、年末はHTML側の同じ部分を隠す -->
+  <h1 class="fv-img only-cd"><img src="images/fv-cd.jpg" alt="2026 今年もありがとうございました COUNTDOWN SALE 対象商品MAX38,054円OFFクーポン 楽天スーパーDEALポイント20%還元 対象商品に特別セット！" width="1499" height="2343"></h1>
   <header class="fv">
     <p class="sub"><span class="mz"><i></i><i></i><i></i><i></i><i></i></span><span data-t="sub"></span><span class="mz"><i></i><i></i><i></i><i></i><i></i></span></p>
     <h1><span class="yr gold" data-t="yr" style="display:block"></span><span class="nm" data-t="nm" style="display:block"></span></h1>

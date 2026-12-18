@@ -292,6 +292,16 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .page .tk.set .gi .en{font-style:normal}
 .page .tk.item .tk-name{font-weight:600}
 .page .tk.item .btn{font-weight:700;letter-spacing:.1em}
+/* カウントダウン枠の上: 開催期間を大きく */
+.tk.cdown .period{margin:0 0 22px;padding-bottom:20px;border-bottom:1px solid rgba(185,138,46,.45);text-align:center}
+.tk.cdown .pd-lb{display:inline-block;padding:5px 18px;background:#13204f;color:#ffe39a;font-size:15px;font-weight:700;letter-spacing:.3em;text-indent:.3em}
+.tk.cdown .pd-dt{margin-top:12px;color:#13204f;font-weight:700;line-height:1.15;white-space:nowrap;font-size:clamp(26px,7.4vw,46px)}
+.tk.cdown .pd-dt .md,.tk.cdown .pd-dt .tm{font-weight:600;letter-spacing:.01em}
+.tk.cdown .pd-dt .wk{font-size:.52em;margin:0 .2em 0 .08em}
+.tk.cdown .pd-dt .tm{margin-left:.1em}
+.tk.cdown .pd-dt .sep{margin:0 .15em;color:#b98a2e}
+.tk.cdown .pd-dt br.sp{display:none}
+@media (max-width:520px){ .tk.cdown .pd-dt br.sp{display:inline} .tk.cdown .pd-dt{font-size:clamp(30px,9vw,46px)} }
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -418,6 +428,7 @@ footer .btn{width:min(100%,340px)}
   <main class="body">
   <!-- ▼ カウントダウン: 年末は「2027年まで」、1/1 0:00 に「セール終了まで」へ自動切り替え -->
   <section class="tk cdown" id="cdown" aria-live="off">
+    <div class="period"><p class="pd-lb">開催期間</p><p class="pd-dt" id="pdDt"></p></div>
     <p class="lb" id="cdLabel"></p>
     <div class="time" id="cdTime"></div>
     <p class="msg" id="cdMsg"></p>
@@ -540,6 +551,8 @@ function render(m){
   const d = D.dt;
   document.querySelector('[data-t="dt"]').innerHTML =
     `<span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span><span class="sep">〜</span><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span>`;
+  document.getElementById("pdDt").innerHTML =
+    `<span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span><span class="sep">〜</span><br class="sp"><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span>`;
 
   document.querySelector('[data-t="itemSmall"]').textContent = m === "cd" ? "COUNTDOWN SALE" : "New Year Sale";
   document.getElementById("items").innerHTML = ITEMS.map((it, i) => {

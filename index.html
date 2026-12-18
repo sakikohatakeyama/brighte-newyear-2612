@@ -302,12 +302,14 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.cdown .pd-dt .arw{display:inline-flex;align-self:center;margin:0 .35em;color:#b98a2e}
 .tk.cdown .pd-dt .arw svg{width:1.4em;height:.42em;display:block}
 @media (max-width:700px){ .tk.cdown .pd-dt .arw{margin:12px 0;transform:rotate(90deg)} .tk.cdown .pd-dt .arw svg{width:1.1em;height:.5em} .tk.cdown .pd-dt{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,6.6vw,32px)} } }
-/* かっさ・ポインター: 縦書き「ポイント」＋20＋「%／還元」 */
-.tk.item .tk-pr.is-pt{align-items:center;gap:.1em;margin-top:10px;line-height:1}
-.tk.item .tk-pr.is-pt b{font:600 min(30vw,150px)/.9 "Jost",sans-serif!important;padding:0;letter-spacing:-.02em}
-.tk.item .tk-pr.is-pt .vt{writing-mode:vertical-rl;font-size:min(7vw,32px)!important;font-weight:900;color:#fff;letter-spacing:.02em;line-height:1;padding:0}
-.tk.item .tk-pr.is-pt .rt{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;align-self:stretch;padding:.06em 0 .04em;font-size:min(12.6vw,60px)!important;font-weight:900;color:#fff;line-height:1}
-.tk.item .tk-pr.is-pt .rt i{font:600 1.12em/.9 "Jost",sans-serif;font-style:normal}
+/* かっさ・ポインター: 縦書き「ポイント」＋20＋「%／還元」。文字の上下の端はJS(fitPoint)で20の数字にそろえる */
+.tk.item .tk-pr.is-pt{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:26px 0 40px;line-height:1;overflow:visible}
+.tk.item .tk-pr.is-pt b{display:block;font:600 min(30vw,150px)/1 "Jost",sans-serif!important;padding:0!important;letter-spacing:-.02em;margin:0 .06em}
+.tk.item .tk-pr.is-pt .vt{display:block;writing-mode:vertical-rl;font-weight:900;color:#fff;letter-spacing:0;line-height:1;padding:0}
+.tk.item .tk-pr.is-pt .rt{display:block;position:relative;padding:0}
+.tk.item .tk-pr.is-pt .rt i,.tk.item .tk-pr.is-pt .rt em{position:absolute;left:0;top:0;display:block;line-height:1;white-space:nowrap;color:#fff;font-style:normal}
+.tk.item .tk-pr.is-pt .rt i{font-family:"Jost",sans-serif;font-weight:600}
+.tk.item .tk-pr.is-pt .rt em{font-weight:900}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -568,7 +570,7 @@ function render(m){
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
     const pr = it.price ? `<p class="tk-pr"><b class="gold2">${it.price}</b><span>円相当</span></p>`
-             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><span class="vt">ポイント</span><b class="gold2">20</b><span class="rt"><i>%</i>還元</span></p>`;
+             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><span class="vt">ポイント</span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
     return `<article class="tk item" id="item${i + 1}">
       <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>
       <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p></div>
@@ -581,6 +583,7 @@ function render(m){
   }).join("");
   document.getElementById("railSign").innerHTML = m === "cd" ? "<span>COUNTDOWN</span><span>SALE</span>" : "<span>New Year</span><span>Sale</span>";
   requestAnimationFrame(fitRailSign);
+  requestAnimationFrame(fitPoint);
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
       `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span><em>${i + 1}</em></a></li>`).join("")
     + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span><em>›</em></a></li>`;
@@ -606,6 +609,39 @@ function setupNav(){
   ITEMS.forEach((it, i) => navIO.observe(document.getElementById("item" + (i + 1))));
 }
 
+/* かっさ・ポインター: 「ポイント」「%」「還元」の上下の端を、20の数字の上下の端にぴったりそろえる */
+function fitPoint(){
+  const cv = fitPoint.c || (fitPoint.c = document.createElement("canvas").getContext("2d"));
+  const ink = (el, txt) => {               // 要素のボックス上端から見た、文字の上端と下端（px）
+    const cs = getComputedStyle(el), F = parseFloat(cs.fontSize);
+    cv.font = `${cs.fontWeight} ${F}px ${cs.fontFamily}`;
+    const m = cv.measureText(txt), base = (F - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+    return {top: base - m.actualBoundingBoxAscent, bottom: base + m.actualBoundingBoxDescent};
+  };
+  document.querySelectorAll(".tk-pr.is-pt").forEach(p => {
+    const b = p.querySelector("b"), vt = p.querySelector(".vt"), rt = p.querySelector(".rt"), pc = rt.querySelector("i"), kn = rt.querySelector("em");
+    b.style.marginTop = "0px";
+    const n = ink(b, "20"), H = n.bottom - n.top;      // 20の数字の高さ
+    b.style.marginTop = -n.top + "px";
+    p.style.height = H + "px";
+    // 縦書き「ポイント」: 4文字の高さを20の高さに合わせる
+    let fv = H / 4.1; vt.style.fontSize = fv + "px";
+    const v1 = ink(vt, "ポ"), vInkTop = v1.top, vBox = vt.getBoundingClientRect().height;
+    const vInkBottom = vBox - (fv - ink(vt, "ト").bottom);
+    const r = H / (vInkBottom - vInkTop); fv *= r; vt.style.fontSize = fv + "px";
+    vt.style.marginTop = -ink(vt, "ポ").top + "px";
+    vt.style.marginRight = H * .05 + "px";
+    // 「%」は上端を、「還元」は下端を20にそろえる
+    pc.style.fontSize = H * .56 + "px"; kn.style.fontSize = H * .5 + "px";
+    pc.style.top = -ink(pc, "%").top + "px";
+    kn.style.top = (H - ink(kn, "還元").bottom) + "px";
+    rt.style.width = Math.max(pc.offsetWidth, kn.offsetWidth) + "px";
+    rt.style.height = H + "px";
+    rt.style.marginLeft = H * .04 + "px";
+  });
+}
+addEventListener("resize", fitPoint);
+if (document.fonts) document.fonts.ready.then(fitPoint);
 /* 左サイド: セール名の2行の左右の端をそろえる（下の行の文字を大きくして上の行の幅に合わせる） */
 function fitRailSign(){
   const el = document.getElementById("railSign");

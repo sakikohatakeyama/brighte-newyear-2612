@@ -540,6 +540,9 @@ footer .btn{width:min(100%,340px)}
 .is-ny .tk.item{border:1px solid rgba(240,200,110,.6);border-radius:2px;box-shadow:0 14px 30px rgba(90,0,10,.28)}
 .is-ny .tk.item::before,.is-ny .tk.item::after{display:none}
 .is-ny .tk.item .tk-ph{outline:none}
+/* 元値 → クーポン利用で ○○円相当 */
+.tk-lb.is-deal .was{display:inline-block;margin-right:.1em;font-size:1.18em;letter-spacing:.04em;color:rgba(255,255,255,.88);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.75)}
+.tk-lb.is-deal .ga{margin-right:.5em}
 </style>
 </head>
 <body class="is-cd">
@@ -668,14 +671,14 @@ const SETS = {
    ny = 年始だけの見せ方: set = 本体と一緒に売るセット品（本体＋◯◯セット）、off = そのセットのクーポンOFF額、bath = 特典に入浴剤3個も付く
    coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
 const ITEMS = [
-  {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ローション1個", off:"53,760"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
-  {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ローション1個", off:"42,017"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
-  {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム1箱", off:"41,580"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
-  {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840",
-   gift:{cd:"set", ny:"set"}, ny:{bath:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
+  {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800", was:"49,800",
+   gift:{cd:"set", ny:"set"}, ny:{set:"ローション1個", was:"53,760"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+  {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800", was:"58,000",
+   gift:{cd:"set", ny:"set"}, ny:{set:"ローション1個", was:"61,960"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
+  {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600", was:"39,600",
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム1箱", was:"41,580"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
+  {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840", was:"19,800",
+   gift:{cd:"set", ny:"set"}, ny:{bath:true, was:"19,800"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
   {cat:"かっさ・ポインター", name:"FACE HEART POINTER", kana:"フェイスハートポインター", img:["pointer-silver.png","pointer-gold.png"], long:true, tab:"FACE HEART<br>POINTER", price:null,
    gift:{cd:"point", ny:"point"}, coupon:"#", url:"#"}
 ];
@@ -718,7 +721,7 @@ function render(m){
     const gift = g === "set" ? `<p class="tk-gf"><em>特別セット付き</em>${gj}</p>`
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
-    const pr = it.price ? `<p class="tk-lb is-deal">クーポン利用で</p><p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
+    const pr = it.price ? `<p class="tk-lb is-deal">${(m === "ny" ? N.was : it.was) ? `<span class="was">${m === "ny" ? N.was : it.was}円</span><span class="ga">が</span>` : ""}クーポン利用で</p><p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
              : `<p class="tk-lb is-deal">楽天スーパーDEAL</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>`;
     return `<article class="tk item" id="item${i + 1}">
       <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>

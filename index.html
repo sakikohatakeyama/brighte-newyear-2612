@@ -338,8 +338,10 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.item .tk-gf em::before,.tk.item .tk-gf em::after{width:30px}
 /* 「円相当」は白 */
 .tk.item .tk-pr:not(.is-pt)>span{color:#fff!important}
+/* 商品名の上のカテゴリー名（リフト美顔器など）を大きく */
+.tk.item .tk-cat{font-size:clamp(16px,4.4vw,18px)!important}
 /* 金額のカンマは数字より少し小さく */
-.tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 .02em}
+.tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 -.06em 0 -.04em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -647,6 +649,15 @@ function fitPoint(){
     const m = cv.measureText(txt), base = (F - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
     return {top: base - m.actualBoundingBoxAscent, bottom: base + m.actualBoundingBoxDescent};
   };
+  // 金額: 「円相当」の下端を数字（最後の0）の下端にそろえる
+  document.querySelectorAll(".tk-pr:not(.is-pt)").forEach(p => {
+    const b = p.querySelector("b"), u = p.querySelector(":scope > span");
+    if (!b || !u) return;
+    u.style.position = "relative"; u.style.top = "0px";
+    const nb = b.getBoundingClientRect().top + ink(b, "0").bottom;
+    const ub = u.getBoundingClientRect().top + ink(u, u.textContent).bottom;
+    u.style.top = (nb - ub) + "px";
+  });
   document.querySelectorAll(".tk-pr.is-pt").forEach(p => {
     const b = p.querySelector("b"), vt = p.querySelector(".vt"), rt = p.querySelector(".rt"), pc = rt.querySelector("i"), kn = rt.querySelector("em"), ch = vt.querySelectorAll("span");
     const Y = el => el.getBoundingClientRect().top;

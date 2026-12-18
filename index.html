@@ -27,8 +27,6 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .en{font-family:"Jost","Noto Sans JP",sans-serif}
 .gold{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* 青海波（金線）の地紋 */
-.sgh{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='34' viewBox='0 0 68 34'%3E%3Cg fill='none' stroke='%23f3d48e' stroke-width='1.2' opacity='.16'%3E%3Cg id='a'%3E%3Ccircle cx='34' cy='34' r='32'/%3E%3Ccircle cx='34' cy='34' r='25'/%3E%3Ccircle cx='34' cy='34' r='18'/%3E%3Ccircle cx='34' cy='34' r='11'/%3E%3C/g%3E%3Cuse href='%23a' x='-34' y='-17'/%3E%3Cuse href='%23a' x='34' y='-17'/%3E%3C/g%3E%3C/svg%3E");background-size:34px 17px}
 .page{max-width:750px;margin:0 auto;background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,.4);overflow:hidden}
 .warn{padding:10px 16px;background:var(--deep);border-bottom:2px solid var(--gold);text-align:center;font-size:13px;opacity:.95}
 
@@ -89,98 +87,132 @@ a{color:inherit}
 @keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.tw i{animation:none;opacity:.7}}
 
-/* ── カウントダウン ── */
-.cdown{margin:0 16px;padding:22px 14px 24px;border-radius:18px;text-align:center;background:linear-gradient(180deg,var(--box1),var(--box2));box-shadow:0 0 0 2px var(--gold),inset 0 0 0 1px rgba(255,240,200,.25)}
-.cdown .lb{font-weight:700;font-size:clamp(17px,4.6vw,24px);letter-spacing:.12em}
-.cdown .lb b{font-family:"Jost";font-weight:700;font-size:1.3em;margin:0 .1em}
-.cdown .time{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.6vw,12px);margin-top:12px;white-space:nowrap}
+/* ═════ FVより下: 前回のBrighteスーパーSALEページと同じ部品（紺地の券・赤い上線・金の数字・丸ボタン・下部タブ） ═════ */
+body.is-cd{--void:#070d2c;--void2:#050a22;--tk1:#0a1233;--tk2:#060b25;--bar:linear-gradient(90deg,#d3142f,#ff4a5c 50%,#d3142f);--pill:#d3142f;--pill-ink:#fff;--tab:#08113a}
+body.is-ny{--void:#3a0812;--void2:#2a050c;--tk1:#4a0b18;--tk2:#2c050e;--bar:linear-gradient(90deg,#b9840f,#ffe58f 50%,#b9840f);--pill:#e8b22e;--pill-ink:#3a0812;--tab:#3a0812}
+:root{--line:rgba(232,178,46,.3);--white:#fbf6ea;--mute:#bdb3a1;--gld:#e8b22e;--g-gold2:linear-gradient(115deg,#b9840f 0%,#e8b22e 22%,#ffe58f 46%,#f0c246 58%,#c48d14 82%,#e8b22e 100%)}
+body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.page{background:var(--void2)}
+.body{position:relative;padding:44px 16px 56px;background:radial-gradient(80% 22% at 50% 0,rgba(211,20,47,.16),transparent 70%),var(--void2);text-align:center}
+.is-ny .body{background:radial-gradient(80% 22% at 50% 0,rgba(255,196,96,.14),transparent 70%),var(--void2)}
+.sec+.sec{margin-top:60px}
+/* 見出し: 小さな金の一行＋白の大見出し＋赤と金の短い線 */
+.cp-head{display:grid;gap:6px;margin:0 0 26px;font-size:min(10vw,48px);font-weight:700;line-height:1.15;letter-spacing:.12em;color:#fff}
+.cp-head small{font-size:clamp(15px,4.2vw,19px);font-weight:500;letter-spacing:.1em;color:#ffe39a}
+.cp-head::after{content:"";justify-self:center;width:72px;height:3px;margin-top:10px;background:linear-gradient(90deg,#d3142f 0 50%,#e8b22e 50%)}
+/* 券 */
+.tk{position:relative;display:grid;text-align:center;background:linear-gradient(var(--tk1),var(--tk2));border:1px solid rgba(232,178,46,.65);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.tk::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--bar)}
+.tk+.tk{margin-top:28px}
+/* カウントダウン */
+.cdown{padding:30px 14px 26px}
+.cdown .lb{font-weight:700;font-size:clamp(18px,5vw,24px);letter-spacing:.14em;color:#ffe39a}
+.cdown .lb b{font:600 1.3em/1 var(--num,"Jost");margin:0 .08em}
+.cdown .time{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.6vw,12px);margin-top:14px;white-space:nowrap}
 .cdown .u{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cdown .u b{display:block;min-width:1.6em;padding:.12em .14em .06em;border-radius:10px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,230,170,.35);font-family:"Jost";font-weight:600;font-size:clamp(34px,10.4vw,64px);line-height:1;font-variant-numeric:tabular-nums}
-.cdown .u small{font-size:12px;font-weight:500;letter-spacing:.1em;opacity:.85}
-.cdown .colon{font-family:"Jost";font-weight:600;font-size:clamp(26px,7vw,44px);padding-bottom:30px;color:var(--gold)}
-.cdown .msg{margin-top:12px;font-size:13px;opacity:.85}
+.cdown .u b{display:block;min-width:1.5em;padding:.1em .12em .04em;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid rgba(232,178,46,.45);font:600 clamp(34px,10.4vw,62px)/1 "Jost";font-variant-numeric:tabular-nums;background-clip:padding-box}
+.cdown .u b{color:#fff}
+.cdown .u small{font-size:12px;font-weight:500;letter-spacing:.1em;color:var(--mute)}
+.cdown .colon{font:600 clamp(26px,7vw,44px)/1 "Jost";padding-bottom:30px;color:var(--gld)}
+.cdown .msg{margin-top:14px;font-size:14px;color:var(--mute)}
 .cdown.is-end .time{display:none}
-
-/* ── 3つの特典 ── */
-.perks{padding:34px 16px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pk{position:relative;border-radius:16px;padding:18px 10px;text-align:center;line-height:1.15;background:linear-gradient(180deg,var(--box1),var(--box2));box-shadow:0 0 0 2px var(--gold)}
+/* 特典（年始のみ表示） */
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.pk{padding:22px 10px 18px;line-height:1.15}
 .pk.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.6vw,18px)}
-.pk .lb{font-weight:700;font-size:clamp(14px,3.8vw,20px)}
+.pk .lb{font-weight:700;font-size:clamp(14px,3.8vw,19px);color:#ffe39a;letter-spacing:.1em}
 .pk sup{font-size:.45em;vertical-align:1.2em;margin-left:.1em;font-weight:500}
 .cp{display:flex;align-items:flex-end;justify-content:center;margin-top:10px;white-space:nowrap;line-height:.8}
-.cp .mx{display:flex;flex-direction:column;font-weight:900;font-size:clamp(13px,3.4vw,19px);line-height:1;margin-right:2px}
-.cp .num{font-family:"Jost";font-weight:700;font-size:clamp(29px,8.2vw,62px);letter-spacing:-.02em}
-.cp .yen{font-weight:900;font-size:clamp(17px,4.8vw,30px)}
-.pk .cpt{font-weight:900;font-size:clamp(17px,4.6vw,27px);margin-top:8px}
-.deal{display:inline-block;margin-top:8px;padding:4px 8px 3px;white-space:nowrap;font-family:"Jost","Noto Sans JP";font-weight:700;font-size:clamp(12px,3.3vw,17px);letter-spacing:.04em;line-height:1;color:var(--accent);background:var(--g-btn)}
+.cp .mx{display:flex;flex-direction:column;font-weight:900;font-size:clamp(13px,3.4vw,19px);line-height:1;margin-right:2px;color:#ffe39a}
+.cp .num{font:600 clamp(29px,8.2vw,58px) "Jost";letter-spacing:-.02em}
+.cp .yen{font-weight:900;font-size:clamp(17px,4.8vw,28px)}
+.pk .cpt{font-weight:900;font-size:clamp(17px,4.6vw,26px);margin-top:8px}
+.deal{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;white-space:nowrap;font-weight:700;font-size:clamp(12px,3.3vw,16px);letter-spacing:.04em;line-height:1.5;color:var(--pill-ink);background:var(--pill)}
 .pt{display:flex;align-items:flex-end;justify-content:center;margin-top:8px;line-height:.8;white-space:nowrap}
-.pt .num{font-family:"Jost";font-weight:700;font-size:clamp(44px,12vw,90px);letter-spacing:-.03em}
-.pt .pc{font-family:"Jost";font-weight:700;font-size:clamp(26px,7vw,52px)}
-.pt .rt{display:flex;flex-direction:column;align-items:flex-start;font-weight:900;font-size:clamp(12px,3.2vw,18px);line-height:1.1;margin-left:4px}
+.pt .num{font:600 clamp(44px,12vw,86px) "Jost";letter-spacing:-.03em}
+.pt .pc{font:600 clamp(26px,7vw,50px) "Jost"}
+.pt .rt{display:flex;flex-direction:column;align-items:flex-start;font-weight:900;font-size:clamp(12px,3.2vw,18px);line-height:1.1;margin-left:4px;color:#ffe39a}
 .pt .rt b{font-size:1.5em}
-.pk .st{font-weight:900;font-size:clamp(17px,4.9vw,32px);letter-spacing:.04em;white-space:nowrap}
+.pk .st{font-weight:900;font-size:clamp(17px,4.9vw,30px);letter-spacing:.04em;white-space:nowrap}
 .pk .gifts{display:flex;align-items:flex-end;height:clamp(40px,11vw,72px);flex:none}
 .pk .gifts img{height:100%;width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
-.fnote{padding:4px 16px 0;font-size:12px;opacity:.85;line-height:1.6}
-
-/* ── 見出し ── */
-.hd{margin:52px 16px 22px;text-align:center}
-.hd small{display:block;font-family:"Jost";font-weight:600;font-size:14px;letter-spacing:.3em;color:var(--gold)}
-.hd h2{font-weight:900;font-size:clamp(26px,7vw,40px);letter-spacing:.08em;line-height:1.3;margin-top:4px}
-.hd::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;background:var(--g-btn)}
-
-/* ── 対象商品 ── */
-.items{display:grid;gap:16px;padding:0 16px}
-.card{display:grid;grid-template-columns:34% 1fr;gap:14px;align-items:center;padding:18px 16px 18px 10px;border-radius:16px;background:linear-gradient(180deg,#f6f7fb,#e6e9f2);color:var(--ink)}
-.is-ny .card{background:linear-gradient(180deg,#fffaf0,#f4e9d6)}
-.card .ph{display:flex;justify-content:center;align-items:flex-end;height:clamp(170px,44vw,250px)}
-.card .ph img{height:100%;width:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
-.card .ph img+img{margin-left:-6%}
-.card .cat{font-size:12.5px;font-weight:500;color:#5a6280}
-.card h3{font-family:"Jost","Noto Sans JP";font-weight:700;font-size:clamp(19px,5.2vw,28px);line-height:1.15;letter-spacing:.02em}
-.card .kana{font-size:13px;font-weight:500;color:#5a6280;margin-top:2px}
-.card .pr{display:flex;align-items:baseline;gap:4px;margin-top:10px;color:#b10f2e;line-height:1}
-.card .pr b{font-family:"Jost";font-weight:700;font-size:clamp(28px,7.6vw,42px);letter-spacing:-.01em}
-.card .pr span{font-weight:900;font-size:clamp(14px,3.6vw,18px)}
-.card .gf{margin-top:10px;padding:8px 10px;border-top:1px solid rgba(27,35,64,.2);font-size:clamp(12.5px,3.4vw,15px);font-weight:700;line-height:1.55}
-.card .gf em{font-style:normal;display:inline-block;margin-right:6px;padding:1px 8px;font-size:.86em;color:#fff;background:var(--accent);border-radius:3px}
-.card .btns{display:grid;gap:8px;margin-top:12px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:clamp(14px,3.8vw,17px);letter-spacing:.06em;text-align:center;line-height:1.3}
-.btn-gold{background:var(--g-btn);color:var(--accent);box-shadow:0 4px 0 var(--gold-dk)}
-.btn-line{border:1.5px solid var(--ink);color:var(--ink);background:#fff}
-.btn.is-wait{opacity:.5;pointer-events:none}
-
-/* ── 特別セットの中身 ── */
-.set{margin:0 16px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#f3f5fa,#dfe3ee);color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
-.is-ny .set{background:linear-gradient(180deg,#fffaf0,#f4e9d6)}
-.set .sh{padding:14px;text-align:center;font-weight:900;font-size:clamp(24px,6.6vw,38px);letter-spacing:.08em;background:var(--g-btn);color:var(--accent)}
-.set .sh small{display:block;font-size:.44em;letter-spacing:.06em;font-weight:700}
-.gi{display:grid;grid-template-columns:30% 1fr;gap:16px;align-items:center;padding:20px 18px;border-bottom:1px solid rgba(27,35,64,.16)}
-.gi:last-child{border-bottom:0}
-.gi .im{position:relative;height:clamp(100px,27vw,150px);display:flex;justify-content:center;align-items:center}
+.fnote{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--mute);text-align:left}
+.gold2,.cp .num,.cp .yen,.pt .num,.pt .pc{background:var(--g-gold2);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 対象商品: 写真 → カテゴリ → 商品名 → ミシン目 → 価格・特典・ボタン */
+.tk-ph{display:block;margin:24px auto 0;width:min(78%,360px);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#ffffff,#e9e6ef)}
+.tk-ph img{width:100%;aspect-ratio:1;object-fit:cover}
+.tk-ph.is-cut{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1;padding:8% 6% 6%}
+.tk-ph.is-cut img{width:auto;height:100%;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.tk-ph.is-cut img+img{margin-left:-8%}
+.tk-body{padding:18px 18px 22px}
+.tk-cat{display:inline-block;margin:0;padding:3px 14px;border-radius:999px;background:var(--pill);color:var(--pill-ink);font-size:15px;font-weight:500;letter-spacing:.1em;line-height:1.6}
+.tk-name{margin:10px 0 0;font:600 min(10vw,46px)/1.1 "Jost","Noto Sans JP",sans-serif;letter-spacing:.02em;color:#fff}
+.tk-name .nw{white-space:nowrap}
+.tk-name.is-long{font-size:min(8.2vw,36px)}
+.tk-kana{margin:6px 0 0;font-size:15px;letter-spacing:.14em;color:var(--mute)}
+.tk-stub{position:relative;padding:26px 18px 24px;background:radial-gradient(90% 80% at 50% 0,rgba(232,178,46,.12),transparent 70%)}
+.tk-stub::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed rgba(232,178,46,.55)}
+.tk-stub::after{content:"";position:absolute;left:-14px;right:-14px;top:-14px;height:28px;background:radial-gradient(circle at 0 50%,var(--void2) 13px,transparent 14px) left/28px 28px no-repeat,radial-gradient(circle at 100% 50%,var(--void2) 13px,transparent 14px) right/28px 28px no-repeat}
+.tk-lb{margin:0;line-height:1.3;font-size:20px;font-weight:700;letter-spacing:.2em;color:#ffe39a}
+.tk-pr{display:flex;align-items:flex-end;justify-content:center;gap:.08em;margin:12px 0 0;line-height:.85;white-space:nowrap}
+.tk-pr b{font:600 min(17vw,92px)/.85 "Jost";letter-spacing:-.02em}
+.tk-pr span{font-weight:900;font-size:min(6vw,30px);color:#ffe39a;padding-bottom:.1em}
+.tk-pr.is-pt b{font-size:min(19vw,104px)}
+.tk-gf{margin:18px 0 0;padding:12px 12px;border:1px solid rgba(232,178,46,.45);border-radius:10px;font-size:clamp(14px,3.8vw,16px);font-weight:500;line-height:1.7;color:#fff}
+.tk-gf em{display:block;font-style:normal;font-weight:700;font-size:.92em;letter-spacing:.14em;color:#ffe39a}
+.btns{display:grid;gap:12px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:12px 18px;border-radius:999px;text-decoration:none;text-align:center;font-weight:500;font-size:clamp(16px,4.5vw,19px);line-height:1.4;letter-spacing:.08em;transition:transform .12s,filter .2s}
+.btn:active{transform:translateY(3px)}
+.btn-gold{background:var(--gld);background-image:var(--g-gold2);color:#1b120b}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-line{border:1px solid rgba(251,246,234,.7);color:var(--white);background:rgba(11,22,64,.5)}
+.is-ny .btn-line{background:rgba(60,6,16,.5)}
+.btn-line:hover{border-color:var(--gld);color:var(--gld)}
+.btn.is-wait{pointer-events:none}
+/* 特別セット */
+.set{text-align:left}
+.set .sh{padding:28px 16px 4px;text-align:center;font-weight:700;font-size:min(8.4vw,40px);letter-spacing:.1em;line-height:1.2;color:#fff}
+.set .sh small{display:block;margin-bottom:6px;font-size:clamp(14px,3.8vw,17px);font-weight:500;letter-spacing:.14em;color:#ffe39a}
+.gi{display:grid;grid-template-columns:34% 1fr;gap:16px;align-items:center;padding:20px 18px;border-top:1px solid rgba(232,178,46,.25)}
+.gi:first-of-type{border-top:0}
+.gi .im{position:relative;display:flex;justify-content:center;align-items:center;aspect-ratio:1;padding:10%;border-radius:10px;background:linear-gradient(160deg,#ffffff,#e9e6ef)}
 .gi .im img{height:100%;width:auto;max-width:74%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.22))}
 .gi .im img+img{margin-left:-28%}
-.gi .hold{display:grid;place-items:center;width:100%;height:100%;border:2px dashed var(--gold-dk);color:#9a7232;font-size:12px;font-weight:700;text-align:center;line-height:1.4}
-.gi h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:900;font-size:clamp(19px,5.2vw,28px);line-height:1.2}
-.gi h3 small{font-size:12.5px;font-weight:700;border:1.5px solid var(--ink);padding:1px 6px}
-.gi .en{font-family:"Jost";font-weight:700;font-size:clamp(13px,3.6vw,17px);letter-spacing:.06em;color:#b10f2e;margin-top:4px}
-.gi .en span{font-family:"Noto Sans JP";font-weight:500;font-size:.82em;color:var(--ink);margin-left:8px;letter-spacing:.02em}
-.gi p{margin-top:8px;padding-top:8px;border-top:1.5px solid var(--ink);font-size:clamp(13px,3.5vw,15.5px);line-height:1.7}
-.set-wait{padding:34px 20px;text-align:center;font-weight:700;font-size:16px;line-height:1.8}
-.set-note{padding:10px 16px 0;font-size:12px;opacity:.85}
-
-/* ── CTA・注意 ── */
-.cta{padding:44px 16px 10px}
-.cta .btn{min-height:72px;font-size:clamp(19px,5.4vw,28px);font-weight:900;gap:14px}
-.cta .btn::after{content:"";border-style:solid;border-width:9px 0 9px 13px;border-color:transparent transparent transparent currentColor}
-.caution{margin:34px 16px 0;padding:18px;border:1px solid rgba(255,230,170,.4);border-radius:12px;font-size:13px;line-height:1.8}
-.caution h2{font-size:15px;margin-bottom:6px;letter-spacing:.1em}
-.caution li{list-style:none;padding-left:1em;text-indent:-1em}
-.caution li::before{content:"※"}
-footer{display:grid;justify-items:center;gap:14px;padding:40px 16px 48px;margin-top:40px;background:var(--deep);text-align:center;font-size:13px}
+.gi .hold{display:grid;place-items:center;width:100%;height:100%;border:2px dashed #c4954a;color:#9a7232;font-size:12px;font-weight:700;text-align:center;line-height:1.4}
+.gi h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:clamp(18px,5vw,26px);line-height:1.25;color:#fff}
+.gi h3 small{font-size:12.5px;font-weight:500;border:1px solid rgba(232,178,46,.7);color:#ffe39a;padding:1px 8px;border-radius:999px}
+.gi .en{font:600 clamp(13px,3.6vw,16px) "Jost";letter-spacing:.08em;color:var(--gld);margin-top:4px}
+.gi .en span{font-family:"Noto Sans JP";font-weight:500;font-size:.82em;color:var(--mute);margin-left:8px;letter-spacing:.02em}
+.gi p:not(.en){margin-top:8px;padding-top:8px;border-top:1px dashed rgba(232,178,46,.4);font-size:clamp(13px,3.5vw,15px);line-height:1.75;color:#e9e2d2}
+.set-wait{padding:30px 20px 34px;text-align:center;font-weight:500;font-size:16px;line-height:1.8;color:#fff}
+.set-note{margin-top:12px;font-size:12.5px;color:var(--mute);text-align:left}
+/* CTA */
+.cta{margin-top:44px}
+.cta .btn{min-height:74px;font-size:clamp(19px,5.4vw,26px);font-weight:700;gap:14px}
+.cta .btn::after{content:"";border-style:solid;border-width:8px 0 8px 12px;border-color:transparent transparent transparent currentColor}
+/* 注意・フッター */
+.caution{padding:44px 16px;text-align:center;background:var(--void);border-top:1px solid var(--line)}
+.caution h2{font-weight:500;font-size:17px;letter-spacing:.1em}
+.caution ul{list-style:none;margin-top:10px;font-size:14px;line-height:1.8;color:var(--mute)}
+footer{display:grid;justify-items:center;gap:16px;padding:40px 16px 48px;background:var(--void2);border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mute)}
 footer img{width:140px}
 footer .btn{width:min(100%,340px)}
-.demo{position:fixed;right:10px;bottom:10px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:8px;background:rgba(0,0,0,.7);font-size:12px}
+/* 下部タブ（スマホ） */
+.tabbar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tab);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:grid;place-items:center;min-height:56px;padding:4px 2px;font:500 clamp(10px,2.9vw,13px)/1.25 "Jost","Noto Sans JP";letter-spacing:.03em;text-align:center;text-decoration:none;color:#fff;transition:background .2s,color .2s}
+.tabbar a+a{border-left:1px solid rgba(255,255,255,.12)}
+.tabbar a.is-here{background:var(--gld);background-image:var(--g-gold2);color:#1b120b}
+@media (min-width:768px){
+  .body{padding:56px 40px 64px}
+  .tk.item{grid-template-columns:44% 1fr;text-align:left}
+  .tk.item .tk-ph{margin:24px 0 0 24px;width:auto}
+  .tk.item .tk-body{align-self:center;padding:24px 28px 18px 26px}
+  .tk.item .tk-stub{grid-column:1/-1;text-align:center;padding:30px 32px 28px}
+  .tk.item .btns{grid-template-columns:1.4fr 1fr}
+  .tk-name{font-size:40px}
+}
+@media (min-width:1000px){body{padding-bottom:0}.tabbar{display:none}}
+.demo{position:fixed;right:10px;bottom:66px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:8px;background:rgba(0,0,0,.7);font-size:12px}
 .demo a{padding:4px 8px;border:1px solid #fff6;border-radius:4px;text-decoration:none}
 </style>
 </head>
@@ -209,28 +241,34 @@ footer .btn{width:min(100%,340px)}
     </div>
   </header>
 
+  <main class="body">
   <!-- ▼ カウントダウン: 年末は「2027年まで」、1/1 0:00 に「セール終了まで」へ自動切り替え -->
-  <section class="cdown" id="cdown" aria-live="off">
+  <section class="tk cdown" id="cdown" aria-live="off">
     <p class="lb" id="cdLabel"></p>
     <div class="time" id="cdTime"></div>
     <p class="msg" id="cdMsg"></p>
   </section>
 
   <section class="perks" aria-label="セールの特典">
-    <div class="pk"><p class="lb">対象商品に使える</p><p class="cp"><span class="mx">最<br>大</span><span class="num gold">38,054</span><span class="yen gold">円</span></p><p class="cpt">OFFクーポン<sup>*1</sup></p></div>
-    <div class="pk"><p class="lb">対象商品</p><span class="deal">楽天スーパーDEAL</span><p class="pt"><span class="num gold">20</span><span class="pc gold">%</span><span class="rt">ポイント<b>還元</b></span></p></div>
-    <div class="pk wide"><p class="st">対象商品に特別セット<sup>*2</sup></p><div class="gifts"><img src="images/bath.png" alt="" width="438" height="700"><img src="images/vmask.png" alt="" width="530" height="700"><img src="images/liftmask.png" alt="" width="395" height="700"></div></div>
+    <div class="tk pk"><p class="lb">対象商品に使える</p><p class="cp"><span class="mx">最<br>大</span><span class="num">38,054</span><span class="yen">円</span></p><p class="cpt">OFFクーポン<sup>*1</sup></p></div>
+    <div class="tk pk"><p class="lb">対象商品</p><span class="deal">楽天スーパーDEAL</span><p class="pt"><span class="num">20</span><span class="pc">%</span><span class="rt">ポイント<b>還元</b></span></p></div>
+    <div class="tk pk wide"><p class="st">対象商品に特別セット<sup>*2</sup></p><div class="gifts"><img src="images/bath.png" alt="" width="438" height="700"><img src="images/vmask.png" alt="" width="530" height="700"><img src="images/liftmask.png" alt="" width="395" height="700"></div></div>
   </section>
   <p class="fnote">*1【公式】Brighte Store楽天市場店で使用可能。<br>*2【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>
 
-  <div class="hd"><small>ITEM</small><h2>対象商品</h2></div>
-  <div class="items" id="items"></div>
+  <section class="sec" aria-labelledby="itemHead" style="margin-top:60px">
+    <h2 class="cp-head" id="itemHead"><small data-t="itemSmall">COUNTDOWN SALE 対象商品</small>対象商品</h2>
+    <div id="items"></div>
+  </section>
 
-  <div class="hd"><small>SPECIAL SET</small><h2>特別セットの内容</h2></div>
-  <section class="set" id="set"></section>
-  <p class="set-note">※【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>
+  <section class="sec" aria-labelledby="setHead">
+    <h2 class="cp-head" id="setHead"><small>対象商品をご購入の方に</small>特別セット</h2>
+    <div class="tk set" id="set"></div>
+    <p class="set-note">※【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>
+  </section>
 
   <div class="cta"><a class="btn btn-gold" id="saleLink" href="https://www.rakuten.co.jp/brighte-onlineshop/">セール会場はこちら</a></div>
+  </main>
 
   <section class="caution">
     <h2>ご注意</h2>
@@ -248,6 +286,7 @@ footer .btn{width:min(100%,340px)}
   </footer>
 </div>
 <!-- 確認用: 表示を切り替えるボタン（納品時に削除） -->
+<nav class="tabbar" id="tabbar" aria-label="ページ内メニュー"></nav>
 <nav class="demo" id="demo"><a href="?">いま</a><a href="?preview=cd">年末</a><a href="?preview=ny">年始</a><a href="?preview=end">終了後</a></nav>
 
 <script>
@@ -280,15 +319,15 @@ const SETS = {
 /* 対象商品。price = 依頼書の「◯◯円相当」、gift = 特別セットの内容（ny は調整中）
    coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
 const ITEMS = [
-  {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-blue"], price:"40,800",
+  {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800",
    gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
-  {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-pink"], price:"19,800",
+  {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800",
    gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
-  {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white"], price:"31,600",
+  {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600",
    gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
-  {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron"], price:"15,840",
+  {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840",
    gift:{cd:"set", ny:null}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
-  {cat:"かっさ・ポインター", name:"FACE HEART POINTER", kana:"フェイスハートポインター", img:["pointer-silver","pointer-gold"], price:null,
+  {cat:"かっさ・ポインター", name:"FACE HEART POINTER", kana:"フェイスハートポインター", img:["pointer-silver.png","pointer-gold.png"], long:true, tab:"FACE HEART<br>POINTER", price:null,
    gift:{cd:"point", ny:null}, coupon:"#", url:"#"}
 ];
 /* ▲ 編集箇所 ─────────────────────────── */
@@ -320,32 +359,44 @@ function render(m){
   document.querySelector('[data-t="dt"]').innerHTML =
     `<span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span><span class="sep">〜</span><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span>`;
 
-  document.getElementById("items").innerHTML = ITEMS.map(it => {
+  document.querySelector('[data-t="itemSmall"]').textContent = m === "cd" ? "COUNTDOWN SALE 対象商品" : "New Year Sale 対象商品";
+  document.getElementById("items").innerHTML = ITEMS.map((it, i) => {
     const g = it.gift[m];
-    const gift = g === "set" ? `<p class="gf"><em>特別セット</em>${GIFT_SET.jp}</p>`
-               : g === "point" ? `<p class="gf"><em>特典</em>POINT 20%還元</p>`
-               : `<p class="gf"><em>特典</em>近日公開</p>`;
+    const gift = g === "set" ? `<p class="tk-gf"><em>特別セット付き</em>${GIFT_SET.jp}</p>`
+               : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
-    return `<article class="card">
-      <a class="ph" href="${it.url}">${it.img.map(f => `<img src="images/${f}.png" alt="${it.name}" loading="lazy">`).join("")}</a>
-      <div>
-        <p class="cat">${it.cat}</p><h3>${it.name}</h3><p class="kana">${it.kana}</p>
-        ${it.price ? `<p class="pr"><b>${it.price}</b><span>円相当</span></p>` : ""}
-        ${gift}
+    const pr = it.price ? `<p class="tk-pr"><b class="gold2">${it.price}</b><span>円相当</span></p>`
+             : `<p class="tk-lb">POINT</p><p class="tk-pr is-pt"><b class="gold2">20</b><span>%還元</span></p>`;
+    return `<article class="tk item" id="item${i + 1}">
+      <a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>
+      <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}</h3><p class="tk-kana">${it.kana}</p></div>
+      <div class="tk-stub">${pr}${gift}
         <div class="btns">
           <a class="btn btn-gold${wait(it.coupon)}" href="${it.coupon}">クーポンを獲得する</a>
           <a class="btn btn-line${wait(it.url)}" href="${it.url}">商品ページを見る</a>
         </div>
       </div></article>`;
   }).join("");
+  document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");
+  setupNav();
 
   const set = SETS[m];
-  document.getElementById("set").innerHTML = `<p class="sh"><small>対象商品をご購入の方に</small>特別セット</p>` +
+  document.getElementById("set").innerHTML = `<p class="sh"><span class="tk-cat">${m === "cd" ? "12/30(水)〜12/31(木)" : "1/1(金)〜1/3(日)"}</span></p>` +
     (set ? set.map(g => `<div class="gi">
       <div class="im">${g.img ? g.img.map(f => `<img src="images/${f}.png" alt="" loading="lazy">`).join("") : `<div class="hold">${g.jp}<br>画像差替</div>`}</div>
       <div><h3>${g.jp}${g.tag ? `<small>${g.tag}</small>` : ""}</h3>
       <p class="en">${g.en}${g.sub ? `<span>${g.sub}</span>` : ""}</p><p>${g.txt}</p></div></div>`).join("")
       : `<p class="set-wait">年始の特別セットの内容は<br>決まり次第こちらに掲載します</p>`);
+}
+
+/* 下部タブ: 見えている商品を金色に */
+let navIO = null;
+function setupNav(){
+  if (!("IntersectionObserver" in window)) return;
+  if (navIO) navIO.disconnect();
+  const links = [...document.querySelectorAll("[data-nav]")];
+  navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("is-here", a.dataset.nav === e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
+  ITEMS.forEach((it, i) => navIO.observe(document.getElementById("item" + (i + 1))));
 }
 
 /* カウントダウン: 1秒ごとに残り時間を描き、1/1 0:00 で年始版へ切り替え */

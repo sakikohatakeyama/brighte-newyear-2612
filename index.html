@@ -295,13 +295,12 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 /* カウントダウン枠の上: 開催期間を大きく */
 .tk.cdown .period{margin:0 0 22px;padding-bottom:20px;border-bottom:1px solid rgba(185,138,46,.45);text-align:center}
 .tk.cdown .pd-lb{display:inline-block;padding:5px 18px;background:#13204f;color:#ffe39a;font-size:15px;font-weight:700;letter-spacing:.3em;text-indent:.3em}
-.tk.cdown .pd-dt{margin-top:12px;color:#13204f;font-weight:700;line-height:1.15;white-space:nowrap;font-size:clamp(26px,5.4vw,38px)}
-.tk.cdown .pd-dt .md,.tk.cdown .pd-dt .tm{font-weight:600;letter-spacing:.01em}
-.tk.cdown .pd-dt .wk{font-size:.52em;margin:0 .2em 0 .08em}
-.tk.cdown .pd-dt .tm{margin-left:.1em}
-.tk.cdown .pd-dt .sep{margin:0 .15em;color:#b98a2e}
-.tk.cdown .pd-dt br.sp{display:none}
-@media (max-width:700px){ .tk.cdown .pd-dt br.sp{display:inline} .tk.cdown .pd-dt{font-size:clamp(30px,8.6vw,46px)} }
+.tk.cdown .pd-dt{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 .2em;margin-top:12px;color:#13204f;line-height:1.2;white-space:nowrap;font-size:clamp(20px,4.2vw,30px)}
+.tk.cdown .pd-dt .g{display:inline-flex;align-items:baseline}
+.tk.cdown .pd-dt .md,.tk.cdown .pd-dt .tm{font-family:"Jost",sans-serif!important;font-weight:600;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+.tk.cdown .pd-dt .wk{font-size:.55em;font-weight:700;margin:0 .3em 0 .1em}
+.tk.cdown .pd-dt .sep{margin-left:.2em;color:#b98a2e;font-weight:500}
+@media (max-width:700px){ .tk.cdown .pd-dt{flex-direction:column;align-items:center;gap:2px;font-size:clamp(24px,6.6vw,32px)} } }
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -553,7 +552,7 @@ function render(m){
   document.querySelector('[data-t="dt"]').innerHTML =
     `<span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span><span class="sep">〜</span><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span>`;
   document.getElementById("pdDt").innerHTML =
-    `<span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span><span class="sep">〜</span><br class="sp"><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span>`;
+    `<span class="g"><span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span><span class="sep">〜</span></span><span class="g"><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span></span>`;
 
   document.querySelector('[data-t="itemSmall"]').textContent = m === "cd" ? "COUNTDOWN SALE" : "New Year Sale";
   document.getElementById("items").innerHTML = ITEMS.map((it, i) => {

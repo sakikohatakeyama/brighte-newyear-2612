@@ -225,7 +225,22 @@ footer .btn{width:min(100%,340px)}
 .rail{display:none}
 .dust{display:none}
 @media (min-width:1240px){
-  body{background:radial-gradient(ellipse 60% 70% at 50% 38%,#f70812,#e9020d 45%,#cc0207 80%,#b90205)}
+  body{background:radial-gradient(ellipse 60% 70% at 50% 40%,#f6e3b8,#e5c98e 55%,#cfac68)}
+  /* シャンパンゴールドの地: サイドの文字は濃紺、枠と飾りは濃い金 */
+  .rail{color:#13204f!important}
+  .rail-logo{filter:brightness(0) saturate(100%) invert(11%) sepia(40%) saturate(2200%) hue-rotate(215deg) brightness(90%)}
+  .rail-sign span:first-child{color:#13204f!important}
+  .rail-sign span:last-child{background:linear-gradient(115deg,#8a5a08,#b9840f 30%,#d9a93a 50%,#a8760c 75%,#8a5a08)!important;-webkit-background-clip:text!important;background-clip:text!important}
+  .rail-sign::after{filter:brightness(.62) saturate(1.3)}
+  .rail-cd{background:rgba(255,255,255,.5)!important;border-color:#b98a2e!important}
+  .rail-cd small{color:#8a5a08!important}
+  .rail-cd b{color:#13204f!important}
+  .rail-nav a{background:rgba(255,255,255,.55)!important;border-color:#c9a058!important;color:#13204f!important}
+  .rail-nav span small{color:#6b5a3e!important}
+  .rail-nav em{color:#a8760c!important}
+  .rail-nav a:hover,.rail-nav a.is-here{background:#13204f!important;border-color:#13204f!important;color:#fff!important}
+  .rail-nav a:hover small,.rail-nav a.is-here small,.rail-nav a:hover em,.rail-nav a.is-here em{color:#ffe39a!important}
+  .rail-nav .rn-sale a{background:#c8182a!important;border-color:#c8182a!important;color:#fff!important}
   .page{position:relative;z-index:2;box-shadow:0 0 0 1px rgba(232,178,46,.45),0 0 60px rgba(0,0,0,.45)}
   .rail{position:fixed;z-index:3;top:0;bottom:0;width:calc((100vw - 750px) / 2);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px clamp(16px,2vw,44px);color:#fff}
   .rail-l{left:0}.rail-r{right:0}

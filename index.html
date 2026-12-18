@@ -285,6 +285,13 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 @keyframes fcTop{to{transform:rotateX(-90deg)}}
 @keyframes fcBot{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
 .fc-colon{font:500 clamp(24px,6.4vw,44px)/1 "Playfair Display",serif;color:#b98a2e;padding-top:calc(clamp(54px,14.4vw,100px) * .2)}
+/* メインコンテンツはゴシック（Jost＋Noto Sans JP）。明朝・セリフ体は両サイドだけ */
+.page .tk,.page .tk *:not(svg):not(path){font-family:"Jost","Noto Sans JP",sans-serif!important}
+.page .tk-no{font-style:normal;font-weight:500;letter-spacing:.2em}
+.page .tk-pr b,.page .fc,.page .tk.pk .num,.page .tk.pk .pc{font-weight:600!important}
+.page .tk.set .gi .en{font-style:normal}
+.page .tk.item .tk-name{font-weight:600}
+.page .tk.item .btn{font-weight:700;letter-spacing:.1em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}

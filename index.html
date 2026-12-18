@@ -214,6 +214,7 @@ footer .btn{width:min(100%,340px)}
 @media (min-width:1240px){body{padding-bottom:0}.tabbar{display:none}}
 /* ── PC: 赤い背景＋両サイド（左=ロゴとセール名、右=メニュー） ── */
 .rail{display:none}
+.dust{display:none}
 @media (min-width:1240px){
   body{background:radial-gradient(ellipse 60% 70% at 50% 40%,#f6e3b8,#e5c98e 55%,#cfac68)}
   /* シャンパンゴールドの地: サイドの文字は濃紺、枠と飾りは濃い金 */
@@ -234,6 +235,7 @@ footer .btn{width:min(100%,340px)}
   .page{position:relative;z-index:2;box-shadow:0 0 0 1px rgba(232,178,46,.45),0 0 60px rgba(0,0,0,.45)}
   .rail{position:fixed;z-index:3;top:0;bottom:0;width:calc((100vw - 750px) / 2);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px clamp(16px,2vw,44px);color:#fff}
   .rail-l{left:0}.rail-r{right:0}
+  .dust{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
   .rail-logo{width:min(56%,180px)}
   .rail-sign{display:grid;margin-top:22px;font:600 clamp(34px,3.1vw,56px)/1 "Jost",sans-serif;text-align:center;letter-spacing:.02em}
   .rail-sign span:first-child{color:#fff}
@@ -330,6 +332,7 @@ footer .btn{width:min(100%,340px)}
   </footer>
 </div>
 <!-- 確認用: 表示を切り替えるボタン（納品時に削除） -->
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
 <aside class="rail rail-l" aria-label="セール名">
   <img class="rail-logo" src="images/logo-w.png" alt="Brighte" width="590" height="127">
   <p class="rail-sign" id="railSign"><span>COUNTDOWN</span><span>SALE</span></p>
@@ -579,6 +582,78 @@ function drawSwirls(){
     [flower(250, 86, 32, "blue"), flower(718, 300, 28, "pink"), flower(44, 610, 34, "blue"), flower(610, 600, 26, "pink"), flower(34, 262, 22, "pink"), flower(470, 36, 18, "blue")].join("").replace(/url\(#/g, "url(#f2");
 }
 drawRibbon();
+
+/* PCの両サイド: ティンカーベルの粉のような金のきらめき（スクロールとは関係なく常にゆっくり動く） */
+(function(){
+  const cv = document.getElementById("dust");
+  if (!cv || !cv.getContext) return;
+  const mq = window.matchMedia("(min-width:1240px)");
+  const still = window.matchMedia("(prefers-reduced-motion:reduce)");
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, side = 0, dpr = 1, raf = 0, last = 0, nextWand = 0;
+  const motes = [], dust = [], wands = [];
+  const COL = ["255,236,170", "255,222,130", "250,205,100", "255,244,205"];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const sideX = () => Math.random() < .5 ? rnd(0, side) : rnd(W - side, W);
+  function size(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; side = Math.max(0, (W - 750) / 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    motes.length = 0;
+    const n = Math.round(side * H / 3600);
+    for (let i = 0; i < n; i++) motes.push({x: sideX(), y: rnd(0, H), r: rnd(.8, 2.6), vy: rnd(-6, -16), sw: rnd(0, 6.28), sp: rnd(.6, 1.6), tw: rnd(0, 6.28), c: COL[i % 4]});
+  }
+  function star(x, y, r, a, c){
+    /* シャンパンの地でも見えるよう、琥珀色の淡い光 → 明るい芯 → 白い十字 */
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+    g.addColorStop(0, `rgba(255,252,240,${a})`); g.addColorStop(.18, `rgba(${c},${a * .95})`);
+    g.addColorStop(.45, `rgba(214,150,40,${a * .32})`); g.addColorStop(1, "rgba(200,130,30,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 5, 0, 6.283); ctx.fill();
+    if (r > 1.6){
+      ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x - r * 6, y); ctx.lineTo(x + r * 6, y); ctx.moveTo(x, y - r * 6); ctx.lineTo(x, y + r * 6); ctx.stroke();
+      ctx.strokeStyle = `rgba(184,120,20,${a * .35})`; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(x - r * 3, y); ctx.lineTo(x + r * 3, y); ctx.moveTo(x, y - r * 3); ctx.lineTo(x, y + r * 3); ctx.stroke();
+    }
+  }
+  function wand(){ /* サイドの中をふわっと横切る光。通ったあとに粉が舞い落ちる */
+    const left = Math.random() < .5, x0 = left ? 0 : W - side;
+    const p = [[x0 + rnd(.05, .3) * side, rnd(.15, .55) * H], [x0 + rnd(.3, .7) * side, rnd(.05, .9) * H], [x0 + rnd(.7, .95) * side, rnd(.3, .85) * H]];
+    if (Math.random() < .5) p.reverse();
+    wands.push({p, t: 0, dur: rnd(2.4, 3.6)});
+  }
+  function bez(p, t){ const u = 1 - t; return [u*u*p[0][0] + 2*u*t*p[1][0] + t*t*p[2][0], u*u*p[0][1] + 2*u*t*p[1][1] + t*t*p[2][1]]; }
+  function frame(ts){
+    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    for (const m of motes){
+      m.y += m.vy * dt; m.sw += dt * .8; m.tw += dt * m.sp * 2.2;
+      if (m.y < -10){ m.y = H + 10; m.x = sideX(); }
+      const a = .25 + .75 * Math.pow((Math.sin(m.tw) + 1) / 2, 3);
+      star(m.x + Math.sin(m.sw) * 8, m.y, m.r, a, m.c);
+    }
+    if (ts > nextWand){ wand(); nextWand = ts + rnd(1200, 2400); }
+    for (let i = wands.length - 1; i >= 0; i--){
+      const w = wands[i]; w.t += dt / w.dur;
+      if (w.t >= 1){ wands.splice(i, 1); continue; }
+      const e = w.t < .5 ? 2 * w.t * w.t : 1 - Math.pow(-2 * w.t + 2, 2) / 2, [x, y] = bez(w.p, e);
+      star(x, y, 3.4, 1, "255,240,190");
+      for (let k = 0; k < 6; k++) dust.push({x: x + rnd(-4, 4), y: y + rnd(-4, 4), vx: rnd(-10, 10), vy: rnd(-6, 14), r: rnd(.7, 2.1), life: 0, max: rnd(1.6, 3.2), c: COL[k % 4]});
+    }
+    for (let i = dust.length - 1; i >= 0; i--){
+      const d = dust[i]; d.life += dt;
+      if (d.life > d.max){ dust.splice(i, 1); continue; }
+      d.vy += 9 * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+      const k = 1 - d.life / d.max;
+      star(d.x, d.y, d.r * (.5 + k * .5), k * (.6 + .4 * Math.sin(d.life * 18)), d.c);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ cancelAnimationFrame(raf); if (!mq.matches || still.matches || document.hidden){ ctx.clearRect(0, 0, W, H); return; } size(); last = 0; raf = requestAnimationFrame(frame); }
+  addEventListener("resize", () => { if (mq.matches) size(); });
+  mq.addEventListener("change", start); document.addEventListener("visibilitychange", start);
+  start();
+})();
 
 if (tick()){ const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 </script>

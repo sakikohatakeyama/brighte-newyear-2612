@@ -571,6 +571,9 @@ footer .btn{width:min(100%,340px)}
 .logo-link{display:inline-block;line-height:0;transition:opacity .25s}
 .logo-link:hover{opacity:.75}
 .sp-head .logo-link{display:inline-block}
+/* 特別セット: 一部の商品だけに付く品の目印 */
+.tk.set .gi .only{display:inline-block;margin:0 0 6px;padding:3px 10px;font:700 13px/1.4 "Noto Sans JP",sans-serif;letter-spacing:.04em;color:#5a0008;background:linear-gradient(90deg,#f6dd98,#e6bd5c);border-radius:2px}
+@media (max-width:700px){ .tk.set .gi .only{font-size:11px;padding:2px 7px;margin-bottom:4px} }
 </style>
 </head>
 <body class="is-cd">
@@ -691,7 +694,7 @@ const SETS = {
      txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"},
     {jp:"ヘアターバン", tag:"1個", en:"HAIR TURBAN", img:["set-turban"],
      txt:"洗顔やお風呂上がりに髪をすっきりとまとめ、マイクロファイバーが水分を吸収します。髪に負担をかけず、日常使いにぴったりのターバンです。"},
-    {jp:"重炭酸入浴剤", tag:"3個", en:"RELAX BATH", sub:"※3D SILK STRAIGHT IRONのみ", img:["set-bath","set-bath","set-bath"],
+    {jp:"重炭酸入浴剤", tag:"3個", en:"RELAX BATH", only:"3D SILK STRAIGHT IRONをご購入の方のみ", img:["set-bath","set-bath","set-bath"],
      txt:"重炭酸がお湯に溶け込み、肌あたりをやわらかに。うるおいを守りながら、心地よいリフレッシュタイムを届けます。"}
   ]
 };
@@ -776,7 +779,7 @@ function render(m){
   document.getElementById("set").innerHTML = `<p class="sh"><span class="tk-cat">${m === "cd" ? "12/30(水)〜12/31(木)" : "1/1(金)〜1/5(火)"}</span></p>` +
     (set ? set.map(g => `<div class="gi">
       <div class="im">${g.img ? g.img.map((f, k, a) => { const w = 100 / (.7 * a.length + .3); return `<img src="images/${f}.png" alt="" loading="lazy" style="width:${w}%;${k ? `margin-left:${-.3 * w}%` : ""}">`; }).join("") : `<div class="hold">${g.jp}<br>画像差替</div>`}</div>
-      <div><h3>${g.jp}${g.tag ? `<small>${g.tag}</small>` : ""}</h3>
+      <div>${g.only ? `<p class="only">${g.only}</p>` : ""}<h3>${g.jp}${g.tag ? `<small>${g.tag}</small>` : ""}</h3>
       <p class="en">${g.en}${g.sub ? `<span>${g.sub}</span>` : ""}</p><p>${g.txt}</p></div></div>`).join("")
       : `<p class="set-wait">年始の特別セットの内容は<br>決まり次第こちらに掲載します</p>`);
 }

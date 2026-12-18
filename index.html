@@ -505,6 +505,15 @@ footer .btn{width:min(100%,340px)}
   .rail-nav a:hover small,.rail-nav a.is-here small,.rail-nav a:hover em,.rail-nav a.is-here em{color:#1b120b}
   .rail-nav .rn-sale a{background:#fff;color:#c8182a;border-color:#fff;justify-content:center;font-weight:700;font-size:16px;letter-spacing:.08em}
 }
+/* 両サイド: 画面の大きさを変えても、ロゴ・セール名・メニュー・あいさつの大きさは変えない（幅1440pxのときの大きさで固定） */
+@media (min-width:1240px){
+  .rail{padding:24px 28px!important}
+  .rail-logo{width:161px!important}
+  .rail-sign{font-size:36px!important}
+  .rail .rail-sign span:first-child{font-size:.92em!important}
+  .rail-nav{width:287px!important;max-width:none!important;flex:none}
+  .rail .ny-msg{font-size:21px!important}
+}
 </style>
 </head>
 <body class="is-cd">
@@ -779,6 +788,17 @@ function fitRailSign(){
     st("font-size", cur * r + "px"); st("letter-spacing", ls + "px"); st("margin-right", -ls + "px"); st("line-height", "1");
   }
 }
+
+/* 両サイド: 中身は幅1440pxのときの大きさで固定。サイドが狭くて入りきらないときだけ全体を縮める */
+function fitRails(){
+  const w = (innerWidth - 750) / 2, z = Math.min(1, w / 345);
+  document.querySelectorAll(".rail").forEach(r => {
+    if (innerWidth < 1240) { r.style.zoom = ""; r.style.width = ""; return; }
+    r.style.zoom = z; r.style.width = (w / z) + "px";
+  });
+}
+fitRails();
+addEventListener("resize", fitRails);
 addEventListener("resize", fitRailSign);
 if (document.fonts) document.fonts.ready.then(fitRailSign);
 /* メインのカウントダウン: めくれる（フリップ）時計 */

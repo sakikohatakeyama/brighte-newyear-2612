@@ -375,11 +375,33 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 @media (max-width:700px){ .set-note{white-space:nowrap;letter-spacing:0;font-size:min(12.5px,2.9vw);text-align:center} }
 /* 年始(PC): 両サイドを金の市松＋白い正月モチーフに */
 @media (min-width:1240px){
-  body.is-ny::before{background:conic-gradient(rgba(255,255,255,.16) 25%,transparent 0 50%,rgba(255,255,255,.16) 0 75%,transparent 0) 0 0/68px 68px fixed,radial-gradient(ellipse 70% 80% at 50% 50%,#ecca7c,#e2b766 55%,#d4a650) fixed!important}
+  body.is-ny::before{background:conic-gradient(#e8c27c 25%,#dcb066 0 50%,#e8c27c 0 75%,#dcb066 0) 0 0/76px 76px!important}
   .is-ny .rail-nav a:hover,.is-ny .rail-nav a.is-here{background:#9c0e1e!important;border-color:#9c0e1e!important}
 }
 /* 「クーポン利用で」を金額に近づける */
 .tk-lb.is-deal+.tk-pr:not(.is-pt){margin-top:-4px!important}
+/* 年始(PC): 左サイドは 2027＋赤い扇（NEW YEAR SALE!）＋あいさつ、内側の下に門松 */
+.ny-sign,.ny-kado{display:none}
+@media (min-width:1240px){
+  .is-ny .rail-sign{display:none!important}
+  .is-ny .ny-sign{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:22px}
+  .is-ny .ny-kado{display:block;position:absolute;bottom:-34px;right:-8px;width:min(46%,150px);height:auto;z-index:2;pointer-events:none}
+  .is-ny .ny-kado-r{right:auto;left:-8px;transform:scaleX(-1)}
+}
+@media (min-width:1240px) and (max-height:820px){
+  .is-ny .ny-kado-r{display:none}
+  .rail .ny-year{margin:0;font-family:"Jost",sans-serif!important;font-weight:600;font-size:clamp(54px,5vw,88px);line-height:1;color:#c4001a;letter-spacing:.01em}
+  .ny-fan{position:relative;width:min(96%,330px);aspect-ratio:2/1;margin-top:14px}
+  .ny-fan .fan{position:absolute;inset:0;width:100%;height:100%;fill:#c4001a}
+  .rail .ny-fan-t{position:absolute;left:0;right:0;top:16%;margin:0;display:flex;flex-direction:column;align-items:center;color:#fff;font-family:"Jost",sans-serif!important;font-weight:500;font-size:clamp(20px,2vw,34px);line-height:1.18;letter-spacing:.2em;margin-right:-.2em}
+  .rail .ny-fan-t span{font-family:"Jost",sans-serif!important}
+  .rail .ny-fan-t .s{font-size:.78em;letter-spacing:.24em;margin-top:.12em}
+  .ny-fan .kz{position:absolute;width:30%;fill:#fff}
+  .ny-fan .kz-r{right:-12%;top:12%}
+  .ny-fan .kz-l{left:-10%;bottom:12%;transform:scaleX(-1)}
+  .rail .ny-msg{margin:20px 0 0;font:600 clamp(16px,1.45vw,22px)/1.75 "Shippori Mincho",serif;color:#1d1d1d;text-align:center;letter-spacing:.08em}
+  .is-ny .rail-logo{filter:brightness(0)}
+}
 /* 金額のカンマは数字より少し小さく */
 .tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 -.06em 0 -.04em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
@@ -559,9 +581,16 @@ footer .btn{width:min(100%,340px)}
 <!-- 確認用: 表示を切り替えるボタン（納品時に削除） -->
 <aside class="rail rail-l" aria-label="セール名">
   <img class="rail-logo" src="images/logo-w.png" alt="Brighte" width="590" height="127">
+  <div class="ny-sign only-ny" aria-label="2027 NEW YEAR SALE">
+    <p class="ny-year">2027</p>
+    <div class="ny-fan"><svg class="fan" viewBox="0 18 400 192"><path d="M12 118A230 230 0 0 1 388 118L261 207A75 75 0 0 0 139 207Z"/></svg><p class="ny-fan-t"><span>NEW</span><span>YEAR</span><span class="s">SALE!</span></p><svg class="kz kz-r" viewBox="0 0 150 54"><rect x="38" y="0" width="92" height="12" rx="6"/><rect x="0" y="21" width="150" height="12" rx="6"/><rect x="46" y="42" width="98" height="12" rx="6"/></svg><svg class="kz kz-l" viewBox="0 0 150 54"><rect x="38" y="0" width="92" height="12" rx="6"/><rect x="0" y="21" width="150" height="12" rx="6"/><rect x="46" y="42" width="98" height="12" rx="6"/></svg></div>
+    <p class="ny-msg">あけまして<br>おめでとうございます</p>
+  </div>
+  <img class="ny-kado only-ny" src="images/ny-kadomatsu.png" alt="" aria-hidden="true">
   <p class="rail-sign" id="railSign"><span>COUNTDOWN</span><span>SALE</span></p>
 </aside>
 <aside class="rail rail-r" aria-label="メニュー">
+  <img class="ny-kado ny-kado-r only-ny" src="images/ny-kadomatsu.png" alt="" aria-hidden="true">
   <p class="rail-title">MENU</p>
   <ul class="rail-nav" id="railNav"></ul>
 </aside>

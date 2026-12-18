@@ -463,7 +463,7 @@ footer .btn{width:min(100%,340px)}
   .rail-nav a:hover small,.rail-nav a.is-here small,.rail-nav a:hover em,.rail-nav a.is-here em{color:#ffe39a!important}
   .rail-nav .rn-sale a{background:#c8182a!important;border-color:#c8182a!important;color:#fff!important}
   .page{position:relative;z-index:2;box-shadow:0 0 0 1px rgba(232,178,46,.45),0 0 60px rgba(0,0,0,.45)}
-  .rail{position:fixed;z-index:3;top:0;bottom:0;width:calc((100vw - 750px) / 2);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px clamp(16px,2vw,44px);color:#fff}
+  .rail{position:fixed;z-index:3;top:0;bottom:0;width:calc((100vw - 638px) / 2);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px clamp(16px,2vw,44px);color:#fff}
   /* 両サイドは明朝＋セリフ体で高級感を */
   .rail,.rail *{font-family:"Playfair Display","Shippori Mincho",serif!important;font-feature-settings:"lnum"!important;font-variant-numeric:lining-nums tabular-nums!important}
   .rail-sign{font-weight:500!important;letter-spacing:.06em!important;line-height:1.08!important;font-size:clamp(28px,2.5vw,46px)!important}
@@ -514,6 +514,8 @@ footer .btn{width:min(100%,340px)}
   .rail-nav{width:287px!important;max-width:none!important;flex:none}
   .rail .ny-msg{font-size:21px!important}
 }
+/* PC: メインの列は少し小さく表示（750px → 約638px、中身ごと縮小） */
+@media (min-width:1240px){ .page{zoom:.85} }
 </style>
 </head>
 <body class="is-cd">
@@ -788,7 +790,7 @@ function fitRailSign(){
 
 /* 両サイド: 中身は幅1440pxのときの大きさで固定。サイドが狭くて入りきらないときだけ全体を縮める */
 function fitRails(){
-  const w = (innerWidth - 750) / 2, z = Math.min(1, w / 345);
+  const w = (innerWidth - 638) / 2, z = Math.min(1, w / 345);
   document.querySelectorAll(".rail").forEach(r => {
     if (innerWidth < 1240) { r.style.zoom = ""; r.style.width = ""; return; }
     r.style.zoom = z; r.style.width = (w / z) + "px";

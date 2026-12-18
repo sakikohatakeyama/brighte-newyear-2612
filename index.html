@@ -567,10 +567,14 @@ footer .btn{width:min(100%,340px)}
 /* 年始: カウントダウン・特典・特別セットの枠も角飾り・二重線なしの細い金線1本に */
 .is-ny .tk.cdown,.is-ny .tk.set,.is-ny .tk.pk{border:1px solid rgba(240,200,110,.6);border-radius:2px;box-shadow:0 14px 30px rgba(90,0,10,.28)}
 .is-ny .tk.cdown::before,.is-ny .tk.set::before,.is-ny .tk.pk::before,.is-ny .tk.cdown::after,.is-ny .tk.set::after,.is-ny .tk.pk::after{display:none}
+/* ロゴは楽天市場店トップへのリンク */
+.logo-link{display:inline-block;line-height:0;transition:opacity .25s}
+.logo-link:hover{opacity:.75}
+.sp-head .logo-link{display:inline-block}
 </style>
 </head>
 <body class="is-cd">
-<header class="sp-head" aria-label="Brighte"><img src="images/logo-w.png" alt="Brighte" width="590" height="127"></header>
+<header class="sp-head" aria-label="Brighte"><a class="logo-link" href="https://www.rakuten.co.jp/brighte-onlineshop/"><img src="images/logo-w.png" alt="Brighte 楽天市場店トップへ" width="590" height="127"></a></header>
 <div class="page">
   <p class="warn">※予告なくサービス内容を変更させていただく場合がございます。</p>
 
@@ -637,14 +641,14 @@ footer .btn{width:min(100%,340px)}
   </section>
 
   <footer>
-    <img src="images/logo-w.png" alt="Brighte" width="590" height="127" loading="lazy">
+    <a class="logo-link" href="https://www.rakuten.co.jp/brighte-onlineshop/"><img src="images/logo-w.png" alt="Brighte 楽天市場店トップへ" width="590" height="127" loading="lazy"></a>
     <a class="btn btn-gold" href="https://www.rakuten.co.jp/brighte-onlineshop/">Brighte 楽天市場店トップへ</a>
     <a href="https://www.rakuten.co.jp/brighte-onlineshop/info.html">特定商取引法に基づく表記</a>
   </footer>
 </div>
 <!-- 確認用: 表示を切り替えるボタン（納品時に削除） -->
 <aside class="rail rail-l" aria-label="セール名">
-  <img class="rail-logo" src="images/logo-w.png" alt="Brighte" width="590" height="127">
+  <a class="logo-link" href="https://www.rakuten.co.jp/brighte-onlineshop/"><img class="rail-logo" src="images/logo-w.png" alt="Brighte 楽天市場店トップへ" width="590" height="127"></a>
   <div class="ny-sign only-ny" aria-label="2027 NEW YEAR SALE">
     <img class="ny-left" src="images/ny-left.png?v=3" alt="2027 NEW YEAR SALE あけましておめでとうございます" width="700" height="654">
   </div>

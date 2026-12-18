@@ -352,6 +352,11 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .btn:hover::after{opacity:1;animation:btnShine .8s ease}
 @keyframes btnShine{from{left:-60%}to{left:130%}}
 .btn-gold:hover{filter:brightness(1.06)}
+/* 特別セットの見出しの※ */
+.cp-head .kome{display:inline;font-size:.38em;vertical-align:super;margin-left:.08em;letter-spacing:0}
+/* 特別セット内の日付を大きく */
+#set .sh .tk-cat{font-size:clamp(15px,4.4vw,24px)!important;letter-spacing:.1em!important;white-space:nowrap}
+.cp-head .hw{white-space:nowrap}
 /* 金額のカンマは数字より少し小さく */
 .tk-pr b i.cm{font-style:normal;font-size:.68em;margin:0 -.06em 0 -.04em}
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
@@ -500,7 +505,7 @@ footer .btn{width:min(100%,340px)}
   </section>
 
   <section class="sec champ" aria-labelledby="setHead">
-    <h2 class="cp-head" id="setHead"><small>対象商品をご購入の方に</small>特別セット</h2>
+    <h2 class="cp-head" id="setHead"><small>対象商品をご購入の方に</small><span class="hw">特別セット<span class="kome">※</span></span></h2>
     <div class="tk set" id="set"></div>
     <p class="set-note">※【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>
   </section>

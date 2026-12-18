@@ -433,8 +433,7 @@ function render(m){
   document.getElementById("railSign").innerHTML = m === "cd" ? "<span>COUNTDOWN</span><span>SALE</span>" : "<span>New Year</span><span>Sale</span>";
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
       `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span><em>${i + 1}</em></a></li>`).join("")
-    + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span><em>›</em></a></li>`
-    + `<li class="rn-sale"><a href="${document.getElementById("saleLink").href}">セール会場はこちら ▶</a></li>`;
+    + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span><em>›</em></a></li>`;
   document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");
   setupNav();
 

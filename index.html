@@ -395,7 +395,9 @@ footer .btn{width:min(100%,340px)}
   .rail-cd small,.rail-title{font-weight:600!important;letter-spacing:.2em!important}
   .rail-cd p{font-weight:600}
   .rail-cd b{font-weight:500!important;font-size:min(44px,12.6cqi)!important;font-variant-numeric:lining-nums tabular-nums}
-  .rail-nav span b{font-weight:600!important;font-size:16px!important;letter-spacing:.04em!important}
+  .rail-nav span b{font-weight:600!important;font-size:18.5px!important;letter-spacing:.04em!important}
+  .rail-nav span small{font-size:14.5px!important}
+  .rail-nav a{padding:14px 18px!important}
   .rail-nav span small{font-family:"Shippori Mincho",serif!important;font-weight:500}
   .rail-nav em{font-weight:600!important;font-size:20px!important}
   /* 左サイドのセール名は2行とも濃紺、左右の端をそろえる（JSで字間を調整） */
@@ -603,8 +605,8 @@ function render(m){
   requestAnimationFrame(fitRailSign);
   requestAnimationFrame(fitPoint);
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
-      `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span><em>${i + 1}</em></a></li>`).join("")
-    + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span><em>›</em></a></li>`;
+      `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span></a></li>`).join("")
+    + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>`;
   document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");
   setupNav();
 

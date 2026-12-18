@@ -320,6 +320,9 @@ body{background:var(--void2);padding-bottom:calc(58px + env(safe-area-inset-bott
 .tk.set .gi p:not(.en){margin-top:6px;padding-top:6px;font-size:clamp(12px,3.2vw,13.5px);line-height:1.7}
 @media (min-width:701px){ .tk.set .gi p:not(.en){font-size:15.5px;line-height:1.75} .tk.set .gi .en{font-size:14.5px} }
 @media (max-width:700px){ .tk.set .gi{grid-template-columns:38% 1fr;gap:12px;padding:16px 8px} .tk.set .gi .im{padding:7%} }
+/* カウントダウン: 言葉の途中で改行しない */
+.tk.cdown .nw{display:inline-block;white-space:nowrap}
+@media (max-width:420px){ .tk.cdown .lb{letter-spacing:.14em} .tk.cdown .msg{letter-spacing:.06em} }
 /* 特別セット: シャンパンゴールドの帯（紺の券が映える） */
 .champ{margin:60px -16px 0!important;padding:48px 16px 40px;background:linear-gradient(180deg,#f6e3b8,#e5c98e 55%,#d6b878);border-top:1px solid #f9edcf;border-bottom:1px solid #b98a2e}
 .champ .cp-head{color:#13204f}
@@ -704,16 +707,16 @@ function tick(){
   const msg = document.getElementById("cdMsg");
   if (now >= NY_END){
     box.classList.add("is-end");
-    label.textContent = "2027 New Year Sale は終了しました";
-    msg.textContent = "たくさんのご利用ありがとうございました。";
+    label.innerHTML = `<span class="nw">2027 New Year Sale</span> <span class="nw">は終了しました</span>`;
+    msg.innerHTML = `<span class="nw">たくさんのご利用</span><span class="nw">ありがとうございました。</span>`;
     return false;
   }
   let target;
   if (m === "cd"){
     target = NY_START;
-    label.innerHTML = now < CD_START ? "COUNTDOWN SALE 開始まで" : `<b>2027</b>年まで あと`;
+    label.innerHTML = now < CD_START ? `<span class="nw">COUNTDOWN SALE</span> <span class="nw">開始まで</span>` : `<b>2027</b>年まで あと`;
     if (now < CD_START) target = CD_START;
-    msg.textContent = "1/1 0:00 から 2027 New Year Sale がスタート";
+    msg.innerHTML = `<span class="nw">1/1 0:00 から</span> <span class="nw">2027 New Year Sale がスタート</span>`;
   } else {
     target = NY_END;
     label.textContent = "セール終了まで あと";

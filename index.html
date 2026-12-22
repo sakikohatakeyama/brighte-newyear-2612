@@ -577,9 +577,30 @@ footer .btn{width:min(100%,340px)}
 .is-ny .tk.set .gi p:not(.en):not(.only){color:#fff}
 .is-ny .tk.set .gi .en span{color:#fff}
 /* 年始: 割引の見せ方（◯円OFFクーポン利用で → 元の価格が ◯円相当） */
-.pv{margin:0 auto;max-width:600px;padding:22px 20px 24px;border-radius:4px;background:linear-gradient(100deg,#ecc77a,#ffedbb 50%,#ecc77a);color:#1c1206;font-family:"Noto Sans JP",sans-serif;text-align:center}
-.pv p{margin:0}
-.pv b{font-family:"Jost",sans-serif;font-weight:600;letter-spacing:0}
+.nb{border:3px solid #d9a93f;border-radius:14px;overflow:hidden;font-family:"Noto Sans JP",sans-serif;text-align:center;background:linear-gradient(180deg,#8f0008,#6d0006)}
+.nb p,.nb h3,.nb h4{margin:0}
+.nb b{font-family:"Jost",sans-serif;font-weight:600;letter-spacing:0}
+.nb-top{position:relative;padding:32px 26px 52px;background:linear-gradient(100deg,#e6bd6c,#ffedbb 50%,#e6bd6c);color:#1c1206}
+.nb-name{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:20px!important;font:500 30px/1.35 "Jost","Noto Sans JP",sans-serif;letter-spacing:.02em;color:#1c1206}
+.nb-name span{white-space:nowrap}
+.nb-top::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:64px;margin:0 0 -32px -32px;border-radius:50%;z-index:1;
+  background:linear-gradient(#1c1206,#1c1206) 50% 50%/34px 6px no-repeat,linear-gradient(#1c1206,#1c1206) 50% 50%/6px 34px no-repeat,#fff}
+.nb-set{padding:54px 30px 36px;color:#fff}
+.nb-ttl{display:inline-block;position:relative;font-size:50px;font-weight:700;line-height:1.2;letter-spacing:.05em;background:linear-gradient(100deg,#e2b15a,#ffe9b0 50%,#e2b15a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nb-ttl sup{position:absolute;left:100%;top:4px;margin-left:-2px;font-size:15px;line-height:1;font-weight:500;color:#f3d694}
+.nb-gi{display:grid;grid-template-columns:31% 1fr;gap:26px;align-items:center;margin-top:30px;text-align:left}
+.nb-im{display:flex;justify-content:center;align-items:center}
+.nb-im img{width:100%;max-height:210px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.nb-im.n3 img{width:46%;flex:none}
+.nb-im.n3 img+img{margin-left:-19%}
+.nb-gi h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:28px;font-weight:700;line-height:1.3}
+.nb-gi h4 small{padding:2px 8px;border:1px solid #fff;font-size:15px;font-weight:600;line-height:1.3}
+.nb-en{padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.85);font:600 18px/1.4 "Jost",sans-serif;letter-spacing:.03em}
+.nb-en span{margin-left:12px;font:400 14px/1.4 "Noto Sans JP",sans-serif;letter-spacing:0;white-space:nowrap}
+.nb-gi .nb-tx{text-wrap:pretty;margin-top:12px;font-size:16.5px;line-height:1.7}
+.tk.item .nb-note{margin:12px 0 0;font:400 13px/1.5 "Noto Sans JP",sans-serif;color:#fff;text-align:center}
+.tk.item.is-nb .tk-stub{margin-top:14px;padding-top:0}
+.tk.item.is-nb .tk-stub::before,.tk.item.is-nb .tk-stub::after{display:none}
 .pv-cp{position:relative;padding:9px 8px 11px;border-radius:6px;background:#c1000f;color:#fff;font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap}
 .pv-cp b{font-size:1.75em;line-height:1;margin-right:.04em}
 .pv-cp::after{content:"";position:absolute;left:50%;top:100%;margin-left:-11px;border:11px solid transparent;border-top-color:#c1000f;border-bottom:0}
@@ -595,7 +616,20 @@ footer .btn{width:min(100%,340px)}
 .pt-till{margin:16px 0 0;font:700 17px/1.4 "Noto Sans JP",sans-serif;color:#ffe08a;text-align:center}
 @media (max-width:700px){
   .tk.item .tk-stub{min-width:0}
-  .pv{margin:0 -2.6vw;padding:3.4vw 2.2vw 3.8vw}
+  .nb{margin:0 -2.6vw;border-width:2px;border-radius:2.6vw}
+  .nb-top{padding:5vw 2vw 9vw}
+  .nb-name{font-size:5.4vw;margin-bottom:3.4vw!important}
+  .nb-top::after{width:11vw;height:11vw;margin:0 0 -5.5vw -5.5vw;background-size:6vw 1.1vw,1.1vw 6vw,auto}
+  .nb-set{padding:9vw 3.4vw 6vw}
+  .nb-ttl{font-size:9vw}
+  .nb-ttl sup{font-size:3vw;top:.6vw}
+  .nb-gi{grid-template-columns:29% 1fr;gap:3.6vw;margin-top:6vw}
+  .nb-gi h4{font-size:5.2vw;gap:.6vw 2vw}
+  .nb-gi h4 small{font-size:3vw;padding:.3vw 1.4vw}
+  .nb-en{font-size:3.7vw;padding-bottom:1.8vw}
+  .nb-en span{display:block;margin:0;font-size:3.1vw}
+  .nb-gi .nb-tx{margin-top:2.2vw;font-size:3.55vw;line-height:1.65}
+  .tk.item .nb-note{margin:2.4vw -2.6vw 0;font-size:2.45vw;letter-spacing:0;white-space:nowrap}
   .pv-cp{font-size:4.1vw;padding:2vw 1vw 2.3vw}
   .pv-row{gap:1.2vw;margin-top:4.4vw}
   .pv-was small{font-size:2.8vw}
@@ -604,6 +638,13 @@ footer .btn{width:min(100%,340px)}
   .pv-now span{font-size:6vw;margin-left:.4vw}
   .pv-now i{font-size:3vw;margin-left:.6vw}
   .pt-till{font-size:15px}
+}
+@media (min-width:701px){
+  .tk.item.is-nb .tk-stub{min-width:0}
+  .nb,.tk.item .nb-note{margin-left:-30px;margin-right:-30px}
+  .nb-top{padding-left:22px;padding-right:22px}
+  .nb-name{font-size:29px;letter-spacing:0}
+  .nb-en span{display:block;margin:2px 0 0}
 }
 </style>
 </head>
@@ -791,17 +832,28 @@ function render(m){
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
     const ptGift = m === "ny" && ptAfter && g === "point";
-    const pr = it.price && N.off ? `<div class="pv">
-        <p class="pv-cp"><b>${N.off}</b>円OFFクーポン利用で</p>
-        <div class="pv-row"><p class="pv-was"><small>${N.plus ? "セット販売価格" : "通常価格"}</small><span><b>${N.was}</b>円が</span></p>
-        <p class="pv-now"><b>${it.price}</b><span>円</span><i>相当</i></p></div></div>`
+    const pr = it.price && N.off ? "" 
              : ptGift ? `<p class="tk-gf"><em>特典付き</em>${PT_GIFT || "内容は近日公開"}</p>`
              : it.price ? `<p class="tk-lb is-deal">${m === "cd" && it.was ? `<span class="was">${it.was}円</span><span class="ga">が</span>` : ""}クーポン利用で</p><p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
              : `<p class="tk-lb is-deal">楽天スーパーDEAL</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>${m === "ny" ? `<p class="pt-till">1/4(月) 9:59まで</p>` : ""}`;
-    return `<article class="tk item${N.sku ? " is-set" : ""}${N.wide ? " is-wide" : ""}" id="item${i + 1}">
+    /* 年始: バナー（ctp_02_270101）と同じ見せ方。上段=商品名・クーポン・価格、下段=特別セットの写真と説明 */
+    const NB_SET = ["ヘアターバン", "リフトマスク", ...(N.bath ? ["重炭酸入浴剤"] : [])].map(n => SETS.ny.find(x => x.jp === n));
+    const nb = it.price && N.off ? `<div class="nb">
+        <div class="nb-top">
+          <h3 class="nb-name"><span>${it.name}</span>${N.plus ? `<span>＋${N.plus}</span>` : ""}</h3>
+          <p class="pv-cp"><b>${N.off}</b>円OFFクーポン利用で</p>
+          <div class="pv-row"><p class="pv-was"><small>${N.plus ? "セット販売価格" : "通常価格"}</small><span><b>${N.was}</b>円が</span></p>
+          <p class="pv-now"><b>${it.price}</b><span>円</span><i>相当</i></p></div>
+        </div>
+        <div class="nb-set"><p class="nb-ttl">特別セット<sup>※</sup></p>
+          ${NB_SET.map(x => `<div class="nb-gi"><div class="nb-im n${x.img.length}">${x.img.map(f => `<img src="images/${f}.png" alt="" loading="lazy">`).join("")}</div>
+            <div><h4>${x.jp}${x.tag && x.jp !== "ヘアターバン" ? `<small>${x.tag}</small>` : ""}</h4><p class="nb-en">${x.en}${x.sub ? `<span>${x.sub}</span>` : ""}</p><p class="nb-tx">${x.txt}</p></div></div>`).join("")}
+        </div></div>
+        <p class="nb-note">※【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>` : "";
+    return `<article class="tk item${nb ? " is-nb" : ""}${N.sku ? " is-set" : ""}${N.wide ? " is-wide" : ""}" id="item${i + 1}">
       ${N.sku ? `<a class="tk-ph is-sku" href="${it.url}">${N.sku.map((f, k) => `<img class="s${k}" src="images/${f}.png" alt="${k ? N.set : it.name}" loading="lazy">`).join("")}</a>` : `<a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>`}
-      <div class="tk-body"><p class="tk-cat">${it.cat}</p><h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}${N.plus ? `<span class="tk-plus"><i>＋</i>${N.plus}</span>` : ""}</h3><p class="tk-kana">${it.kana}</p></div>
-      <div class="tk-stub">${pr}${gift}
+      <div class="tk-body"><p class="tk-cat">${it.cat}</p>${nb ? "" : `<h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}${N.plus ? `<span class="tk-plus"><i>＋</i>${N.plus}</span>` : ""}</h3><p class="tk-kana">${it.kana}</p>`}</div>
+      <div class="tk-stub">${nb || pr + gift}
         <div class="btns">
           <a class="btn btn-gold${wait(it.coupon)}" href="${it.coupon}">クーポンを獲得する</a>
           <a class="btn btn-line${wait(it.url)}" href="${it.url}">商品ページを見る</a>

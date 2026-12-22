@@ -646,6 +646,21 @@ footer .btn{width:min(100%,340px)}
   .nb-name{font-size:29px;letter-spacing:0}
   .nb-en span{display:block;margin:2px 0 0}
 }
+/* 年始: セットに入るミスト化粧水の説明（金の上段の中） */
+.nb-lo{display:grid;grid-template-columns:100px 1fr;gap:20px;align-items:center;margin-top:26px;padding:18px 22px 18px 14px;border-radius:8px;background:rgba(255,255,255,.62);text-align:left}
+.nb-lo img{width:100%;height:158px;object-fit:cover;filter:drop-shadow(0 5px 6px rgba(80,50,0,.25))}
+.nb-lo h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:23px;font-weight:700;line-height:1.3}
+.nb-lo h4 small{padding:1px 8px;border:1px solid #1c1206;font-size:14px;font-weight:600}
+.nb-lo .nb-en{padding-bottom:6px;border-color:rgba(28,18,6,.35);font-size:15px}
+.nb-lo .nb-tx{margin-top:8px;font-size:15.5px;line-height:1.65;text-wrap:pretty}
+@media (max-width:700px){
+  .nb-lo{grid-template-columns:17vw 1fr;gap:2.4vw;margin-top:4.6vw;padding:3vw 3vw 3vw 1.6vw}
+  .nb-lo img{height:35vw}
+  .nb-lo h4{font-size:4.6vw;gap:.6vw 2vw}
+  .nb-lo h4 small{font-size:2.9vw}
+  .nb-lo .nb-en{font-size:3.3vw;padding-bottom:1.2vw}
+  .nb-lo .nb-tx{margin-top:1.6vw;font-size:3.4vw}
+}
 </style>
 </head>
 <body class="is-cd">
@@ -697,7 +712,7 @@ footer .btn{width:min(100%,340px)}
     <div id="items"></div>
   </section>
 
-  <section class="sec champ" aria-labelledby="setHead">
+  <section class="sec champ only-cd" aria-labelledby="setHead">
     <h2 class="cp-head" id="setHead"><small>対象商品をご購入の方に</small><span class="hw">特別セット<span class="kome">※</span></span></h2>
     <p class="set-items" id="setItems"></p>
     <div class="tk set" id="set"></div>
@@ -780,9 +795,9 @@ const SETS = {
    coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
 const ITEMS = [
   {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800", was:"49,800",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"53,760", off:"12,960", sku:["sku-brush3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", lotion:true, plus:"ミスト化粧水セット", was:"53,760", off:"12,960", sku:["sku-brush3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
   {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800", was:"58,000",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"61,960", off:"42,017", sku:["sku-lift3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", lotion:true, plus:"ミスト化粧水セット", was:"61,960", off:"42,017", sku:["sku-lift3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
   {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600", was:"39,600",
    gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム2個", plus:"ミストセラム2個セット", was:"41,580", off:"9,980", sku:["sku-dryer4b"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
   {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840", was:"19,800",
@@ -844,6 +859,7 @@ function render(m){
           <p class="pv-cp"><b>${N.off}</b>円OFFクーポン利用で</p>
           <div class="pv-row"><p class="pv-was"><small>${N.plus ? "セット販売価格" : "通常価格"}</small><span><b>${N.was}</b>円が</span></p>
           <p class="pv-now"><b>${it.price}</b><span>円</span><i>相当</i></p></div>
+          ${N.lotion ? (x => `<div class="nb-lo"><img src="images/${x.img[0]}.png" alt="" loading="lazy"><div><h4>${x.jp}<small>${x.tag}</small></h4><p class="nb-en">${x.en}</p><p class="nb-tx">${x.txt}</p></div></div>`)(SETS.ny.find(x => x.jp === "ミスト化粧水")) : ""}
         </div>
         <div class="nb-set"><p class="nb-ttl">特別セット<sup>※</sup></p>
           ${NB_SET.map(x => `<div class="nb-gi"><div class="nb-im n${x.img.length}">${x.img.map(f => `<img src="images/${f}.png" alt="" loading="lazy">`).join("")}</div>
@@ -865,7 +881,7 @@ function render(m){
   requestAnimationFrame(fitPoint);
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
       `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span></a></li>`).join("")
-    + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>`;
+    + (m === "cd" ? `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>` : "");
   const SI = ITEMS.filter(it => it.gift[m] === "set");
   document.getElementById("setItems").innerHTML = `<b>対象商品</b>` + SI.map((it, i) => `<span>${it.name}</span>${i === 1 ? '<i class="br"></i>' : (i < SI.length - 1 ? '<em class="sl">／</em>' : "")}`).join("");
   document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");

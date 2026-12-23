@@ -670,6 +670,8 @@ footer .btn{width:min(100%,340px)}
   .nb-list.k4 li .nb-im.n2 img+img{margin-left:-5vw}
   .nb-list.k4 li b{font-size:4.1vw!important}
 }
+/* ボタンが1つだけのとき（ポインターのDEAL期間）は中央に */
+.page .tk.item .btns.is-one{grid-template-columns:minmax(0,420px);justify-content:center}
 </style>
 </head>
 <body class="is-cd">
@@ -880,9 +882,9 @@ function render(m){
       ${N.sku ? `<a class="tk-ph is-sku" href="${it.url}">${N.sku.map((f, k) => `<img class="s${k}" src="images/${f}.png" alt="${k ? N.set : it.name}" loading="lazy">`).join("")}</a>` : `<a class="tk-ph${it.photo ? "" : " is-cut"}" href="${it.url}">${it.img.map(f => `<img src="images/${f}" alt="${it.name} ${it.kana}" loading="lazy">`).join("")}</a>`}
       <div class="tk-body"><p class="tk-cat">${it.cat}</p>${nb && m === "ny" ? "" : `<h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}${N.plus ? `<span class="tk-plus"><i>＋</i>${N.plus}</span>` : ""}</h3><p class="tk-kana">${it.kana}</p>`}</div>
       <div class="tk-stub">${nb || pr + gift}
-        <div class="btns">
-          <a class="btn btn-gold${wait(it.coupon)}" href="${it.coupon}">クーポンを獲得する</a>
-          <a class="btn btn-line${wait(it.url)}" href="${it.url}">商品ページを見る</a>
+        <div class="btns${g === "point" ? " is-one" : ""}">
+          ${g === "point" ? "" /* DEAL（ポイント還元）はクーポンなし */ : `<a class="btn btn-gold${wait(it.coupon)}" href="${it.coupon}">クーポンを獲得する</a>`}
+          <a class="btn ${g === "point" ? "btn-gold" : "btn-line"}${wait(it.url)}" href="${it.url}">商品ページを見る</a>
         </div>
       </div></article>`;
   }).join("");

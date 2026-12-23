@@ -721,6 +721,25 @@ footer .btn{width:min(100%,340px)}
 /* 価格のカンマ */
 .nb b .cm{font:inherit!important;font-size:.72em!important;letter-spacing:0;margin:0 0 0 -.07em!important}
 .nb b .cm.c1,.nb b .cm.c2{margin-left:.01em!important}
+/* PC: 価格欄もスマホと同じ並び（元の価格1行 → 下に大きく価格）、特別セットは控えめに */
+@media (min-width:701px){
+  .pv-cp{font-size:27px}
+  .pv-cp b{font-size:1.95em}
+  .pv-row{flex-direction:column;align-items:center;gap:18px;margin-top:32px}
+  .pv-was{display:flex;align-items:baseline;gap:12px;padding:0}
+  .pv-was small{font-size:24px;font-weight:700}
+  .pv-was span{font-size:25px}
+  .pv-now b{font-size:122px}
+  .pv-now span{font-size:58px;margin-left:6px}
+  .pv-now i{font-size:26px;margin:0 0 3px 6px}
+  .nb-top{padding-bottom:62px}
+  .nb-set{padding:48px 30px 32px}
+  .nb-ttl{font-size:40px}
+  .nb-ttl sup{font-size:14px;top:2px}
+  .nb-list{margin-top:18px}
+  .nb-list:not(.k4) .nb-im{height:140px}
+  .nb-list:not(.k4) .nb-im.n3 img+img{margin-left:-35px}
+}
 </style>
 </head>
 <body class="is-cd">

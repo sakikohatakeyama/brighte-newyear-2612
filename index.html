@@ -588,16 +588,14 @@ footer .btn{width:min(100%,340px)}
 .nb-set{padding:54px 30px 36px;color:#fff}
 .nb-ttl{display:inline-block;position:relative;font-size:50px;font-weight:700;line-height:1.2;letter-spacing:.05em;background:linear-gradient(100deg,#e2b15a,#ffe9b0 50%,#e2b15a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nb-ttl sup{position:absolute;left:100%;top:4px;margin-left:-2px;font-size:15px;line-height:1;font-weight:500;color:#f3d694}
-.nb-gi{display:grid;grid-template-columns:31% 1fr;gap:26px;align-items:center;margin-top:30px;text-align:left}
-.nb-im{display:flex;justify-content:center;align-items:center}
-.nb-im img{width:100%;max-height:210px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
-.nb-im.n3 img{width:46%;flex:none}
-.nb-im.n3 img+img{margin-left:-19%}
-.nb-gi h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:28px;font-weight:700;line-height:1.3}
-.nb-gi h4 small{padding:2px 8px;border:1px solid #fff;font-size:15px;font-weight:600;line-height:1.3}
-.nb-en{padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.85);font:600 18px/1.4 "Jost",sans-serif;letter-spacing:.03em}
-.nb-en span{margin-left:12px;font:400 14px/1.4 "Noto Sans JP",sans-serif;letter-spacing:0;white-space:nowrap}
-.nb-gi .nb-tx{text-wrap:pretty;margin-top:12px;font-size:16.5px;line-height:1.7}
+.nb-list{display:flex;justify-content:center;gap:16px;list-style:none;margin:22px 0 0;padding:0}
+.nb-list li{flex:0 1 44%;min-width:0;text-align:center}
+.nb-im{display:flex;justify-content:center;align-items:center;height:168px}
+.nb-im img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.nb-im.n3 img{height:82%}
+.nb-im.n3 img+img{margin-left:-42px}
+.nb-list b{display:block;margin-top:14px;font:700 23px/1.35 "Noto Sans JP",sans-serif;white-space:nowrap}
+.nb-list small{display:inline-block;margin-top:5px;padding:1px 12px;border:1px solid rgba(255,255,255,.85);font:600 15px/1.5 "Jost","Noto Sans JP",sans-serif}
 .tk.item .nb-note{margin:12px 0 0;font:400 13px/1.5 "Noto Sans JP",sans-serif;color:#fff;text-align:center}
 .tk.item.is-nb .tk-stub{margin-top:14px;padding-top:0}
 .tk.item.is-nb .tk-stub::before,.tk.item.is-nb .tk-stub::after{display:none}
@@ -623,12 +621,14 @@ footer .btn{width:min(100%,340px)}
   .nb-set{padding:9vw 3.4vw 6vw}
   .nb-ttl{font-size:9vw}
   .nb-ttl sup{font-size:3vw;top:.6vw}
-  .nb-gi{grid-template-columns:29% 1fr;gap:3.6vw;margin-top:6vw}
-  .nb-gi h4{font-size:5.2vw;gap:.6vw 2vw}
-  .nb-gi h4 small{font-size:3vw;padding:.3vw 1.4vw}
-  .nb-en{font-size:3.7vw;padding-bottom:1.8vw}
-  .nb-en span{display:block;margin:0;font-size:3.1vw}
-  .nb-gi .nb-tx{margin-top:2.2vw;font-size:3.55vw;line-height:1.65}
+  .nb-list{gap:2vw;margin-top:4vw}
+  .nb-im{height:27vw}
+  .nb-im.n3 img+img{margin-left:-8.5vw}
+  .nb-list li:nth-last-child(n+3) .nb-im,.nb-list li:nth-last-child(n+3)~li .nb-im{height:20vw}
+  .nb-list li:nth-last-child(n+3) .nb-im.n3 img+img,.nb-list li:nth-last-child(n+3)~li .nb-im.n3 img+img{margin-left:-7.4vw}
+  .nb-list b{margin-top:2.4vw;font-size:4.3vw}
+  .nb-list li:nth-last-child(n+3) b,.nb-list li:nth-last-child(n+3)~li b{font-size:3.6vw}
+  .nb-list small{font-size:3vw;margin-top:1vw}
   .tk.item .nb-note{margin:2.4vw -2.6vw 0;font-size:2.45vw;letter-spacing:0;white-space:nowrap}
   .pv-cp{font-size:4.1vw;padding:2vw 1vw 2.3vw}
   .pv-row{gap:1.2vw;margin-top:4.4vw}
@@ -644,23 +644,8 @@ footer .btn{width:min(100%,340px)}
   .nb,.tk.item .nb-note{margin-left:-30px;margin-right:-30px}
   .nb-top{padding-left:22px;padding-right:22px}
   .nb-name{font-size:29px;letter-spacing:0}
-  .nb-en span{display:block;margin:2px 0 0}
 }
-/* 年始: セットに入るミスト化粧水の説明（金の上段の中） */
-.nb-lo{display:grid;grid-template-columns:100px 1fr;gap:20px;align-items:center;margin-top:26px;padding:18px 22px 18px 14px;border-radius:8px;background:rgba(255,255,255,.62);text-align:left}
-.nb-lo img{width:100%;height:158px;object-fit:cover;filter:drop-shadow(0 5px 6px rgba(80,50,0,.25))}
-.nb-lo h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:23px;font-weight:700;line-height:1.3}
-.nb-lo h4 small{padding:1px 8px;border:1px solid #1c1206;font-size:14px;font-weight:600}
-.nb-lo .nb-en{padding-bottom:6px;border-color:rgba(28,18,6,.35);font-size:15px}
-.nb-lo .nb-tx{margin-top:8px;font-size:15.5px;line-height:1.65;text-wrap:pretty}
-@media (max-width:700px){
-  .nb-lo{grid-template-columns:17vw 1fr;gap:2.4vw;margin-top:4.6vw;padding:3vw 3vw 3vw 1.6vw}
-  .nb-lo img{height:35vw}
-  .nb-lo h4{font-size:4.6vw;gap:.6vw 2vw}
-  .nb-lo h4 small{font-size:2.9vw}
-  .nb-lo .nb-en{font-size:3.3vw;padding-bottom:1.2vw}
-  .nb-lo .nb-tx{margin-top:1.6vw;font-size:3.4vw}
-}
+@media (min-width:701px){ .nb-list li:nth-last-child(n+3)~li .nb-im.n3 img{height:76%} }
 </style>
 </head>
 <body class="is-cd">
@@ -712,7 +697,7 @@ footer .btn{width:min(100%,340px)}
     <div id="items"></div>
   </section>
 
-  <section class="sec champ only-cd" aria-labelledby="setHead">
+  <section class="sec champ" aria-labelledby="setHead">
     <h2 class="cp-head" id="setHead"><small>対象商品をご購入の方に</small><span class="hw">特別セット<span class="kome">※</span></span></h2>
     <p class="set-items" id="setItems"></p>
     <div class="tk set" id="set"></div>
@@ -795,9 +780,9 @@ const SETS = {
    coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
 const ITEMS = [
   {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800", was:"49,800",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", lotion:true, plus:"ミスト化粧水セット", was:"53,760", off:"12,960", sku:["sku-brush3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"53,760", off:"12,960", sku:["sku-brush3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
   {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800", was:"58,000",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", lotion:true, plus:"ミスト化粧水セット", was:"61,960", off:"42,017", sku:["sku-lift3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"61,960", off:"42,017", sku:["sku-lift3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
   {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600", was:"39,600",
    gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム2個", plus:"ミストセラム2個セット", was:"41,580", off:"9,980", sku:["sku-dryer4b"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
   {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840", was:"19,800",
@@ -859,11 +844,9 @@ function render(m){
           <p class="pv-cp"><b>${N.off}</b>円OFFクーポン利用で</p>
           <div class="pv-row"><p class="pv-was"><small>${N.plus ? "セット販売価格" : "通常価格"}</small><span><b>${N.was}</b>円が</span></p>
           <p class="pv-now"><b>${it.price}</b><span>円</span><i>相当</i></p></div>
-          ${N.lotion ? (x => `<div class="nb-lo"><img src="images/${x.img[0]}.png" alt="" loading="lazy"><div><h4>${x.jp}<small>${x.tag}</small></h4><p class="nb-en">${x.en}</p><p class="nb-tx">${x.txt}</p></div></div>`)(SETS.ny.find(x => x.jp === "ミスト化粧水")) : ""}
         </div>
         <div class="nb-set"><p class="nb-ttl">特別セット<sup>※</sup></p>
-          ${NB_SET.map(x => `<div class="nb-gi"><div class="nb-im n${x.img.length}">${x.img.map(f => `<img src="images/${f}.png" alt="" loading="lazy">`).join("")}</div>
-            <div><h4>${x.jp}${x.tag && x.jp !== "ヘアターバン" ? `<small>${x.tag}</small>` : ""}</h4><p class="nb-en">${x.en}${x.sub ? `<span>${x.sub}</span>` : ""}</p><p class="nb-tx">${x.txt}</p></div></div>`).join("")}
+          <ul class="nb-list">${NB_SET.map(x => `<li><div class="nb-im n${x.img.length}">${x.img.map(f => `<img src="images/${f}.png" alt="" loading="lazy">`).join("")}</div><b>${x.jp}</b><small>${x.tag.replace("18ml×", "")}</small></li>`).join("")}</ul>
         </div></div>
         <p class="nb-note">※【公式】Brighte Store楽天市場店でご購入に限り、お一人様1セット限り</p>` : "";
     return `<article class="tk item${nb ? " is-nb" : ""}${N.sku ? " is-set" : ""}${N.wide ? " is-wide" : ""}" id="item${i + 1}">
@@ -881,7 +864,7 @@ function render(m){
   requestAnimationFrame(fitPoint);
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
       `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span></a></li>`).join("")
-    + (m === "cd" ? `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>` : "");
+    + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>`;
   const SI = ITEMS.filter(it => it.gift[m] === "set");
   document.getElementById("setItems").innerHTML = `<b>対象商品</b>` + SI.map((it, i) => `<span>${it.name}</span>${i === 1 ? '<i class="br"></i>' : (i < SI.length - 1 ? '<em class="sl">／</em>' : "")}`).join("");
   document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");

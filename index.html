@@ -674,6 +674,15 @@ footer .btn{width:min(100%,340px)}
 .page .tk.item .btns.is-one{grid-template-columns:minmax(0,420px);justify-content:center}
 /* 年末: 特別セットの背景は赤（黒いマスクの画像が見えやすいように） */
 .page .is-cd .nb .nb-set,.is-cd .page .nb .nb-set{background:linear-gradient(180deg,#c4161f,#a30f18)}
+/* 年末PC: 特典4点の画像のすき間をそろえる */
+@media (min-width:701px){
+  .nb-list.k4 li:nth-child(1) .nb-im img{height:70%!important}
+  .nb-list.k4 li:nth-child(2) .nb-im img{width:82%!important;height:auto!important}
+  .nb-list.k4 li:nth-child(3) .nb-im img{height:67%!important}
+  .nb-list.k4 li:nth-child(4) .nb-im img{height:76%!important}
+  .nb-list.k4 li:nth-child(3) .nb-im.n2 img+img{margin-left:-17px}
+  .nb-list.k4 li:nth-child(4) .nb-im.n2 img+img{margin-left:-17px}
+}
 </style>
 </head>
 <body class="is-cd">

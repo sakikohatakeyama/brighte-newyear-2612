@@ -683,6 +683,39 @@ footer .btn{width:min(100%,340px)}
   .nb-list.k4 li:nth-child(3) .nb-im.n2 img+img{margin-left:-17px}
   .nb-list.k4 li:nth-child(4) .nb-im.n2 img+img{margin-left:-17px}
 }
+/* Safari対策: 高さ%が効かず写真が見切れるため、枠を基準に配置する */
+.tk-ph.is-cut,.tk.item.is-wide .tk-ph.is-sku{position:relative}
+.tk-ph.is-cut img{position:absolute;top:10%;left:31.7%;width:21.7%;height:82.5%}
+.tk-ph.is-cut img+img{left:46.6%;margin-left:0}
+.tk.item.is-wide .tk-ph.is-sku img.s0{position:absolute;inset:0;width:100%;height:100%;padding:2% 4% 0;box-sizing:border-box}
+/* 「相当」は横書き2段にして「円」と同じ高さにそろえる */
+.pv-now i{writing-mode:horizontal-tb;width:1em;line-height:1;white-space:normal;word-break:break-all;margin-bottom:2px}
+/* スマホ: クーポンと価格を主役に（元の価格は1行、その下に大きく価格）、特別セットは控えめに */
+@media (max-width:700px){
+  .pv-cp{font-size:3.9vw;padding:1.8vw 1vw 2.2vw}
+  .pv-cp b{font-size:2.1em}
+  .pv-row{flex-direction:column;align-items:center;gap:2.6vw;margin-top:5vw}
+  .pv-was{display:flex;align-items:baseline;gap:1.6vw;padding:0}
+  .pv-was small{font-size:3.7vw;font-weight:700}
+  .pv-was span{font-size:3.9vw}
+  .pv-now b{font-size:18vw}
+  .pv-now span{font-size:8.6vw;margin-left:.8vw}
+  .pv-now i{font-size:3.9vw;margin:0 0 .4vw .8vw}
+  .nb-top{padding-bottom:9.5vw}
+  .nb-set{padding:7.6vw 3.4vw 5vw}
+  .nb-ttl{font-size:6.4vw}
+  .nb-ttl sup{font-size:2.6vw;top:.2vw}
+  .nb-list{margin-top:3vw}
+  .nb-im{height:20vw}
+  .nb-im.n3 img+img{margin-left:-6.3vw}
+  .nb-list b{margin-top:1.8vw;font-size:3.8vw}
+  .nb-list small{font-size:2.8vw;margin-top:.8vw}
+  .nb-list.k4{gap:3.6vw 2vw}
+  .nb-list.k4 li .nb-im{height:16vw!important}
+  .nb-list.k4 li .nb-im.n3 img+img{margin-left:-5.8vw!important}
+  .nb-list.k4 li .nb-im.n2 img+img{margin-left:-3.6vw}
+  .nb-list.k4 li b{font-size:3.7vw!important}
+}
 </style>
 </head>
 <body class="is-cd">

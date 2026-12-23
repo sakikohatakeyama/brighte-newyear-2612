@@ -716,6 +716,8 @@ footer .btn{width:min(100%,340px)}
   .nb-list.k4 li .nb-im.n2 img+img{margin-left:-3.6vw}
   .nb-list.k4 li b{font-size:3.7vw!important}
 }
+/* Safari対策: 特別セット欄の画像1点だけの枠（ヘアターバンなど）も、枠を基準に全体を収める */
+.tk.set .gi .im img:only-child{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none;padding:7%;box-sizing:border-box;object-fit:contain}
 </style>
 </head>
 <body class="is-cd">
@@ -834,7 +836,7 @@ const SETS = {
      txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"}
   ],
   ny: [
-    {jp:"ミスト化粧水", tag:"120ml", en:"ELEKI LOTION", only:"ELEKI BRUSH＋／ELEKI LIFTのセット品", img:["set-lotion"],
+    {jp:"ミスト化粧水", tag:"120ml", en:"ELEKI LOTION", only:"ELEKI&nbsp;BRUSH＋／ELEKI&nbsp;LIFTのセット品", img:["set-lotion"],
      txt:"お手入れ前にさっと吹きかけるだけ。細かなミストが肌に広がり、うるおいが続く美顔器専用の化粧水。普段のスキンケアやメイクの上からの保湿にもお使いいただけます。"},
     {jp:"リフトマスク", tag:"18ml×3枚", en:"LIFT MASK", sub:"医薬部外品 薬用 シートマスクN", img:["set-liftmask","set-liftmask","set-liftmask"],
      txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"},

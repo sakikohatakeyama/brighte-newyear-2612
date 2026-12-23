@@ -718,6 +718,9 @@ footer .btn{width:min(100%,340px)}
 }
 /* Safari対策: 特別セット欄の画像1点だけの枠（ヘアターバンなど）も、枠を基準に全体を収める */
 .tk.set .gi .im img:only-child{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none;padding:7%;box-sizing:border-box;object-fit:contain}
+/* 価格のカンマ */
+.nb b .cm{font:inherit!important;font-size:.72em!important;letter-spacing:0;margin:0 0 0 -.07em!important}
+.nb b .cm.c1,.nb b .cm.c2{margin-left:.01em!important}
 </style>
 </head>
 <body class="is-cd">
@@ -901,6 +904,8 @@ function render(m){
   document.querySelector('[data-t="itemSmall"]').textContent = m === "cd" ? "COUNTDOWN SALE" : "New Year Sale";
   /* 1/4 10:00以降は after の内容に差し替えて描く */
   const LIST = ITEMS.map(it => m === "ny" && ptAfter && it.after ? {...it, price: it.after.price, gift: {...it.gift, ny: "set"}, ny: {...it.ny, ...it.after}} : it);
+  /* 価格のカンマ: 小さくして前の数字に寄せる（c0〜c9 = 直前の数字） */
+  const cm = v => v.replace(/(\d),/g, (_, d) => `${d}<span class="cm c${d}">,</span>`);
   document.getElementById("items").innerHTML = LIST.map((it, i) => {
     const g = it.gift[m];
     const N = m === "ny" ? (it.ny || {}) : {off: it.off, was: it.was};
@@ -916,9 +921,9 @@ function render(m){
     const nb = it.price && N.off ? `<div class="nb">
         <div class="nb-top">
           ${m === "ny" ? `<h3 class="nb-name"><span>${it.name}</span>${N.plus ? `<span>＋${N.plus}</span>` : ""}</h3>` : ""}
-          <p class="pv-cp"><b>${N.off}</b>円OFFクーポン利用で</p>
-          <div class="pv-row"><p class="pv-was"><small>${N.plus ? "セット販売価格" : "通常価格"}</small><span><b>${N.was}</b>円が</span></p>
-          <p class="pv-now"><b>${it.price}</b><span>円</span><i>相当</i></p></div>
+          <p class="pv-cp"><b>${cm(N.off)}</b>円OFFクーポン利用で</p>
+          <div class="pv-row"><p class="pv-was"><small>${N.plus ? "セット販売価格" : "通常価格"}</small><span><b>${cm(N.was)}</b>円が</span></p>
+          <p class="pv-now"><b>${cm(it.price)}</b><span>円</span><i>相当</i></p></div>
         </div>
         <div class="nb-set"><p class="nb-ttl">特別セット<sup>※</sup></p>
           <ul class="nb-list k${NB_SET.length}">${NB_SET.map(x => `<li><div class="nb-im n${x.img.length}">${x.img.map(f => `<img src="images/${f}.png" alt="" loading="lazy">`).join("")}</div><b>${x.jp}</b>${x.tag ? `<small>${x.tag.replace(/^\d+ml×/, "")}</small>` : ""}</li>`).join("")}</ul>

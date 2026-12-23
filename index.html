@@ -767,7 +767,7 @@ const CD_START = Date.parse("2026-12-30T00:00:00+09:00");
 const NY_START = Date.parse("2027-01-01T00:00:00+09:00");
 const NY_END   = Date.parse("2027-01-06T00:00:00+09:00"); // 1/5 23:59 まで
 const PT_GIFT_START = Date.parse("2027-01-04T10:00:00+09:00"); // ポインター: DEALは1/4 9:59まで、10:00から特典に自動で切り替わる
-const FV_AFTER_DEAL = ""; // 1/4 10:00からの年始FV（DEALの表記がない画像）。空の間は今のFVのまま
+const FV_AFTER_DEAL = "images/fv-ny2.jpg?v=1"; // 1/4 10:00からの年始FV（DEALの表記がない画像）
 const MODES = {
   cd: {sub:"今年もありがとうございました。", yr:"2026", nm:"COUNTDOWN SALE",
        dt:['12/30','水','0:00','12/31','木','23:59'], title:"Brighte 2026 COUNTDOWN SALE"},
@@ -834,7 +834,11 @@ function render(m){
   document.body.classList.toggle("is-cd", m === "cd");
   document.body.classList.toggle("is-ny", m === "ny");
   document.title = D.title;
-  if (m === "ny" && ptAfter && FV_AFTER_DEAL) document.querySelector(".fv-img.only-ny img").src = FV_AFTER_DEAL;
+  if (m === "ny" && ptAfter && FV_AFTER_DEAL){
+    const fv = document.querySelector(".fv-img.only-ny img");
+    fv.src = FV_AFTER_DEAL;
+    fv.alt = "2027 NEW YEAR SALE 対象商品MAX42,017円OFFクーポン 対象商品に特別セット！";
+  }
   document.querySelector(".p-brush").src = m === "cd" ? "images/brush-pink.png" : "images/brush-blue.png";
   document.querySelector(".p-lift").src = m === "cd" ? "images/lift-black.png" : "images/lift-pink.png";
   document.querySelector('[data-t="sub"]').textContent = D.sub;

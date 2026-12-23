@@ -767,7 +767,6 @@ const CD_START = Date.parse("2026-12-30T00:00:00+09:00");
 const NY_START = Date.parse("2027-01-01T00:00:00+09:00");
 const NY_END   = Date.parse("2027-01-06T00:00:00+09:00"); // 1/5 23:59 まで
 const PT_GIFT_START = Date.parse("2027-01-04T10:00:00+09:00"); // ポインター: DEALは1/4 9:59まで、10:00から特典に自動で切り替わる
-const PT_GIFT = "";      // 1/4 10:00からのポインターの特典（例 "リフトマスク1枚"）。空の間は「内容は近日公開」と出る
 const FV_AFTER_DEAL = ""; // 1/4 10:00からの年始FV（DEALの表記がない画像）。空の間は今のFVのまま
 const MODES = {
   cd: {sub:"今年もありがとうございました。", yr:"2026", nm:"COUNTDOWN SALE",
@@ -775,7 +774,7 @@ const MODES = {
   ny: {sub:"謹賀新年", yr:"2027", nm:"New Year Sale",
        dt:['1/1','金','0:00','1/5','火','23:59'], title:"Brighte 2027 New Year Sale"}
 };
-/* 特別セット。年始は依頼書（1/1〜1/5追記分）: リフトマスク3枚＋ヘアターバン1個（アイロンのみ入浴剤3個も） */
+/* 特別セット。年始は依頼書（1/1〜1/5追記分）: リフトマスク3枚＋ヘアターバン1個 */
 const GIFT_SET = {jp:"入浴剤3個＋ヘアバンド＋Vリフトマスク2枚＋リフトマスク2枚"};
 const SETS = {
   cd: [
@@ -794,13 +793,12 @@ const SETS = {
     {jp:"リフトマスク", tag:"18ml×3枚", en:"LIFT MASK", sub:"医薬部外品 薬用 シートマスクN", img:["set-liftmask","set-liftmask","set-liftmask"],
      txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"},
     {jp:"ヘアターバン", tag:"1個", en:"HAIR TURBAN", img:["set-turban"],
-     txt:"洗顔やお風呂上がりに髪をすっきりとまとめ、マイクロファイバーが水分を吸収します。髪に負担をかけず、日常使いにぴったりのターバンです。"},
-    {jp:"重炭酸入浴剤", tag:"3個", en:"RELAX BATH", only:"3D SILK STRAIGHT IRONをご購入の方のみ", img:["set-bath","set-bath","set-bath"],
-     txt:"重炭酸がお湯に溶け込み、肌あたりをやわらかに。うるおいを守りながら、心地よいリフレッシュタイムを届けます。"}
+     txt:"洗顔やお風呂上がりに髪をすっきりとまとめ、マイクロファイバーが水分を吸収します。髪に負担をかけず、日常使いにぴったりのターバンです。"}
   ]
 };
 /* 対象商品。price = 依頼書の「◯◯円相当」、gift = 特別セットの有無
-   ny = 年始だけの見せ方: set = 本体と一緒に売るセット品（本体＋◯◯セット）、off = そのセットのクーポンOFF額、bath = 特典に入浴剤3個も付く
+   ny = 年始だけの見せ方: set = 本体と一緒に売るセット品（本体＋◯◯セット）、off = そのセットのクーポンOFF額
+   after = 1/4 10:00〜1/5 23:59 だけの内容（特別セットも付く）
    coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
 const ITEMS = [
   {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800", was:"49,800", off:"9,000",
@@ -810,9 +808,10 @@ const ITEMS = [
   {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600", was:"39,600", off:"8,000",
    gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム2個", plus:"ミストセラム2個セット", was:"41,580", off:"9,980", sku:["sku-dryer4b"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
   {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840", was:"19,800", off:"3,960",
-   gift:{cd:"set", ny:"set"}, ny:{bath:true, was:"19,800", off:"3,960", sku:["sku-iron3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
+   gift:{cd:"set", ny:"set"}, ny:{was:"19,800", off:"3,960", sku:["sku-iron3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
   {cat:"かっさ・ポインター", name:"FACE HEART POINTER", kana:"フェイスハートポインター", img:["pointer-silver.png","pointer-gold.png"], long:true, tab:"FACE HEART<br>POINTER", price:null,
-   gift:{cd:"point", ny:"point"}, ny:{sku:["sku-pointer2"], wide:true}, coupon:"#", url:"#"}
+   gift:{cd:"point", ny:"point"}, ny:{sku:["sku-pointer2"], wide:true},
+   after:{price:"9,790", was:"12,650", off:"2,860"}, coupon:"#", url:"#"}
 ];
 /* ▲ 編集箇所 ─────────────────────────── */
 
@@ -848,20 +847,20 @@ function render(m){
     `<span class="g"><span class="md">${d[0]}</span><span class="wk">(${d[1]})</span><span class="tm">${d[2]}</span></span><span class="arw" aria-label="から"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6H37M31 1L37 6L31 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="g"><span class="md">${d[3]}</span><span class="wk">(${d[4]})</span><span class="tm">${d[5]}</span></span>`;
 
   document.querySelector('[data-t="itemSmall"]').textContent = m === "cd" ? "COUNTDOWN SALE" : "New Year Sale";
-  document.getElementById("items").innerHTML = ITEMS.map((it, i) => {
+  /* 1/4 10:00以降は after の内容に差し替えて描く */
+  const LIST = ITEMS.map(it => m === "ny" && ptAfter && it.after ? {...it, price: it.after.price, gift: {...it.gift, ny: "set"}, ny: {...it.ny, ...it.after}} : it);
+  document.getElementById("items").innerHTML = LIST.map((it, i) => {
     const g = it.gift[m];
     const N = m === "ny" ? (it.ny || {}) : {off: it.off, was: it.was};
-    const gj = m === "ny" ? (N.bath ? "入浴剤3個＋" : "") + "リフトマスク3枚＋ヘアターバン1個" : GIFT_SET.jp;
+    const gj = m === "ny" ? "リフトマスク3枚＋ヘアターバン1個" : GIFT_SET.jp;
     const gift = g === "set" ? `<p class="tk-gf"><em>特別セット付き</em>${gj}</p>`
                : g === "point" ? "" : `<p class="tk-gf"><em>特典</em>近日公開</p>`;
     const wait = u => (!u || u === "#") ? ' is-wait" aria-disabled="true" tabindex="-1' : '';
-    const ptGift = m === "ny" && ptAfter && g === "point";
     const pr = it.price && N.off ? "" 
-             : ptGift ? `<p class="tk-gf"><em>特典付き</em>${PT_GIFT || "内容は近日公開"}</p>`
              : it.price ? `<p class="tk-lb is-deal">${m === "cd" && it.was ? `<span class="was">${it.was}円</span><span class="ga">が</span>` : ""}クーポン利用で</p><p class="tk-pr"><b class="gold2">${it.price.replace(/,/g, '<i class="cm">,</i>')}</b><span>円相当</span></p>`
              : `<p class="tk-lb is-deal">楽天スーパーDEAL</p><p class="tk-pr is-pt"><span class="vt"><span>ポ</span><span>イ</span><span>ン</span><span>ト</span></span><b class="gold2">20</b><span class="rt"><i>%</i><em>還元</em></span></p>${m === "ny" ? `<p class="pt-till">1/4(月) 9:59まで</p>` : ""}`;
     /* 年始: バナー（ctp_02_270101）と同じ見せ方。上段=商品名・クーポン・価格、下段=特別セットの写真と説明 */
-    const NB_SET = m === "ny" ? ["ヘアターバン", "リフトマスク", ...(N.bath ? ["重炭酸入浴剤"] : [])].map(n => SETS.ny.find(x => x.jp === n)) : SETS.cd;
+    const NB_SET = m === "ny" ? ["ヘアターバン", "リフトマスク"].map(n => SETS.ny.find(x => x.jp === n)) : SETS.cd;
     const nb = it.price && N.off ? `<div class="nb">
         <div class="nb-top">
           ${m === "ny" ? `<h3 class="nb-name"><span>${it.name}</span>${N.plus ? `<span>＋${N.plus}</span>` : ""}</h3>` : ""}
@@ -889,8 +888,8 @@ function render(m){
   document.getElementById("railNav").innerHTML = ITEMS.map((it, i) =>
       `<li><a href="#item${i + 1}" data-nav="item${i + 1}"><span><b>${it.name}</b><small>${it.cat}</small></span></a></li>`).join("")
     + `<li><a href="#setHead"><span><b>特別セット</b><small>セットの内容</small></span></a></li>`;
-  const SI = ITEMS.filter(it => it.gift[m] === "set");
-  document.getElementById("setItems").innerHTML = `<b>対象商品</b>` + SI.map((it, i) => `<span>${it.name}</span>${i === 1 ? '<i class="br"></i>' : (i < SI.length - 1 ? '<em class="sl">／</em>' : "")}`).join("");
+  const SI = LIST.filter(it => it.gift[m] === "set");
+  document.getElementById("setItems").innerHTML = `<b>対象商品</b>` + SI.map((it, i) => `<span>${it.name}</span>${i % 2 && i < SI.length - 1 ? '<i class="br"></i>' : (i < SI.length - 1 ? '<em class="sl">／</em>' : "")}`).join("");
   document.getElementById("tabbar").innerHTML = ITEMS.map((it, i) => `<a href="#item${i + 1}" data-nav="item${i + 1}">${it.tab}</a>`).join("");
   setupNav();
 

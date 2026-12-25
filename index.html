@@ -867,9 +867,9 @@ const SETS = {
   ],
   ny: [
     {jp:"ミスト化粧水", tag:"120ml", en:"ELEKI LOTION", only:"ELEKI&nbsp;BRUSH＋／ELEKI&nbsp;LIFTのセット品", img:["set-lotion"],
-     txt:"お手入れ前にさっと吹きかけるだけ。細かなミストが肌に広がり、うるおいが続く美顔器専用の化粧水。普段のスキンケアやメイクの上からの保湿にもお使いいただけます。"},
+     txt:"美顔器の効果を引き上げるために生まれたミスト化粧水。細かい粒子がふわっと広がり、みずみずしいうるおいをキープします。"},
     {jp:"ミストセラム", tag:"2個", en:"MIST SERUM", only:"SHOWER&nbsp;DRYERのセット品", img:["set-serum","set-serum"],
-     txt:"シャワードライヤー専用の美容液カートリッジ。美容成分を配合した美容液が細かなミストになって、髪にうるおいを届けます。仕上げのミストモードで、つややかな髪に。"},
+     txt:"SHOWER DRYER専用ミスト美容液。たっぷり使える2個セット。ヘアドライの仕上げに、濃密オイルミストで髪を補修します。"},
     {jp:"リフトマスク", tag:"18ml×3枚", en:"LIFT MASK", sub:"医薬部外品 薬用 シートマスクN", img:["set-liftmask","set-liftmask","set-liftmask"],
      txt:"有効成分ナイアシンアミド配合。美容成分がたっぷりなシートマスクで美顔器を当てるとき、お風呂上がりの集中ケアとしてもおすすめ。"},
     {jp:"ヘアターバン", tag:"1個", en:"HAIR TURBAN", img:["set-turban"],
@@ -879,19 +879,24 @@ const SETS = {
 /* 対象商品。price = 依頼書の「◯◯円相当」、gift = 特別セットの有無
    ny = 年始だけの見せ方: set = 本体と一緒に売るセット品（本体＋◯◯セット）、off = そのセットのクーポンOFF額
    after = 1/4 10:00〜1/5 23:59 だけの内容（特別セットも付く）
-   coupon = クーポン獲得URL（"#" の間はボタンを押せない） */
+   coupon = クーポン獲得URL。cd: 年末用 / ny: 年始用（1/1 0:00に自動で切り替わる。"#" の間はボタンを押せない） */
 const ITEMS = [
-  {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800", was:"49,800", off:"9,000",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"53,760", off:"12,960", sku:["sku-brush3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+  {cat:"ブラシ型美顔器", name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:["brush-pink.webp"], photo:true, tab:"ELEKI<br>BRUSH＋", title:"ELEKI <span class=\"nw\">BRUSH＋</span>", price:"40,800", was:"49,800", off:"8,634",
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"53,760", off:"12,598", sku:["sku-brush3"], wide:true}, coupon:{cd:"https://coupon.rakuten.co.jp/getCoupon?getkey=VE5YWC1RSE1PLVFXSFgtWVpNWA--&rt=", ny:"https://coupon.rakuten.co.jp/getCoupon?getkey=Vjg5TC0wMFBLLVNXWFQtME5RRQ--&rt="},
+   url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
   {cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:["lift-blue.webp"], photo:true, tab:"ELEKI<br>LIFT", price:"19,800", was:"58,000", off:"38,054",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"61,960", off:"42,017", sku:["sku-lift3"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
-  {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600", was:"39,600", off:"8,000",
-   gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム2個", plus:"ミストセラム2個セット", was:"41,580", off:"9,980", sku:["sku-dryer5"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
-  {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840", was:"19,800", off:"3,960",
-   gift:{cd:"set", ny:"set"}, ny:{was:"19,800", off:"3,960", sku:["sku-iron4"], wide:true}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミスト化粧水1本", plus:"ミスト化粧水セット", was:"61,960", off:"42,017", sku:["sku-lift3"], wide:true}, coupon:{cd:"https://coupon.rakuten.co.jp/getCoupon?getkey=T1lXVC0zUkZPLVlPM1QtV1dDTQ--&rt=", ny:"https://coupon.rakuten.co.jp/getCoupon?getkey=QjIxRi1IQ0dPLTFQOFUtS09WVg--&rt="},
+   url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
+  {cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:["dryer-white.webp"], photo:true, tab:"SHOWER<br>DRYER", price:"31,600", was:"39,600", off:"7,718",
+   gift:{cd:"set", ny:"set"}, ny:{set:"ミストセラム2個", plus:"ミストセラム2個セット", was:"41,580", off:"9,699", sku:["sku-dryer5"], wide:true}, coupon:{cd:"https://coupon.rakuten.co.jp/getCoupon?getkey=SFdVMS1WN0JQLUVQNlItVFdLSQ--&rt=", ny:"https://coupon.rakuten.co.jp/getCoupon?getkey=T1BSRi1TQkY5LUJRWUItTzIwTw--&rt="},
+   url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
+  {cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:["iron-white.webp"], photo:true, long:true, tab:"3D SILK<br>IRON", price:"15,840", was:"19,800", off:"3,819",
+   gift:{cd:"set", ny:"set"}, ny:{was:"19,800", off:"3,819", sku:["sku-iron4"], wide:true}, coupon:{cd:"https://coupon.rakuten.co.jp/getCoupon?getkey=OFZZUi1MQ0JFLUFYV1ItRFUzVA--&rt=", ny:"https://coupon.rakuten.co.jp/getCoupon?getkey=OFZZUi1MQ0JFLUFYV1ItRFUzVA--&rt="},
+   url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"},
   {cat:"かっさ・ポインター", name:"FACE HEART POINTER", kana:"フェイスハートポインター", img:["pointer-silver.png","pointer-gold.png"], long:true, tab:"FACE HEART<br>POINTER", price:null,
    gift:{cd:"point", ny:"point"}, ny:{sku:["sku-pointer2"], wide:true},
-   after:{price:"9,790", was:"12,650", off:"2,860"}, coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/br-hfp405/"}
+   after:{price:"9,790", was:"12,650", off:"2,773"}, coupon:{cd:"#", ny:"https://coupon.rakuten.co.jp/getCoupon?getkey=VzJNRy0wSFFTLVNNQVQtWkdYQQ--&rt="},
+   url:"https://item.rakuten.co.jp/brighte-onlineshop/br-hfp405/"}
 ];
 /* ▲ 編集箇所 ─────────────────────────── */
 
@@ -963,7 +968,7 @@ function render(m){
       <div class="tk-body"><p class="tk-cat">${it.cat}</p>${nb && m === "ny" ? "" : `<h3 class="tk-name${it.long ? " is-long" : ""}">${it.title || it.name}${N.plus ? `<span class="tk-plus"><i>＋</i>${N.plus}</span>` : ""}</h3><p class="tk-kana">${it.kana}</p>`}</div>
       <div class="tk-stub">${nb || pr + gift}
         <div class="btns${g === "point" ? " is-one" : ""}">
-          ${g === "point" ? "" /* DEAL（ポイント還元）はクーポンなし */ : `<a class="btn btn-gold${wait(it.coupon)}" href="${it.coupon}">クーポンを獲得する</a>`}
+          ${g === "point" ? "" /* DEAL（ポイント還元）はクーポンなし */ : `<a class="btn btn-gold${wait(it.coupon[m])}" href="${it.coupon[m].replace(/&/g, "&amp;")}">クーポンを獲得する</a>`}
           <a class="btn ${g === "point" ? "btn-gold" : "btn-line"}${wait(it.url)}" href="${it.url}">商品ページを見る</a>
         </div>
       </div></article>`;
